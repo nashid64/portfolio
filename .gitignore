@@ -1,0 +1,11 @@
+.next/
+node_modules/
+out/
+build/
+coverage/
+.DS_Store
+*.log
+/AGENTS.md
+/dirlist.txt
+/concurrency-checker/
+/concurrency-checker.zip
