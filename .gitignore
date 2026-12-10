@@ -9,3 +9,5 @@ coverage/
 /dirlist.txt
 /concurrency-checker/
 /concurrency-checker.zip
+.vercel
+.env*

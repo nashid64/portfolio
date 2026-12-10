@@ -1,5 +1,6 @@
 import "./globals.css";
 
+// Update these values to change the browser tab title and search description.
 export const metadata = {
   title: "Abu Sofian Nashid — Software Engineer",
   description:

@@ -1,13 +1,26 @@
 @import "tailwindcss";
 
+/* Site-wide colors and the light-theme Tailwind zinc palette. */
 :root {
-  color-scheme: dark;
-  --background: #09090b;
-  --foreground: #f4f4f5;
-  --muted: #a1a1aa;
-  --accent: #76e4cf;
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #18181b;
+  --muted: #52525b;
+  --accent: #0f766e;
+  --color-zinc-50: #09090b;
+  --color-zinc-100: #18181b;
+  --color-zinc-200: #27272a;
+  --color-zinc-300: #3f3f46;
+  --color-zinc-400: #52525b;
+  --color-zinc-500: #71717a;
+  --color-zinc-600: #71717a;
+  --color-zinc-700: #d4d4d8;
+  --color-zinc-800: #e4e4e7;
+  --color-zinc-900: #f4f4f5;
+  --color-zinc-950: #fafafa;
 }
 
+/* Change the font stack here to update typography across the site. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -35,8 +48,8 @@ body {
 }
 
 ::selection {
-  background: rgb(118 228 207 / 28%);
-  color: white;
+  background: rgb(15 118 110 / 20%);
+  color: #134e4a;
 }
 
 a {
@@ -44,27 +57,32 @@ a {
   text-decoration: none;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
 
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+/* Reusable global styles referenced by components/Portfolio.jsx. */
 .section-anchor {
   scroll-margin-top: 7rem;
 }
 
-.glass-panel {
-  border: 1px solid rgb(63 63 70 / 72%);
-  background: #121215;
-  box-shadow: 0 20px 70px rgb(0 0 0 / 16%);
+.editorial-panel {
+  background: #ffffff;
 }
 
-.name-gradient {
-  background: linear-gradient(110deg, #f4f4f5 15%, #8ae8d5 65%, #a5b4fc 100%);
-  background-clip: text;
-  color: transparent;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.name-display {
+  color: #143f36;
 }
 
 .skip-link {
@@ -74,9 +92,9 @@ a {
   z-index: 100;
   transform: translateY(-160%);
   border-radius: 0.5rem;
-  background: white;
+  background: #18181b;
   padding: 0.75rem 1rem;
-  color: #09090b;
+  color: white;
 }
 
 .skip-link:focus {
@@ -91,5 +109,54 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@page {
+  margin: 18mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #18181b !important;
+    font-size: 10pt;
+  }
+
+  .site-nav,
+  .skip-link,
+  .no-print,
+  button {
+    display: none !important;
+  }
+
+  .section-anchor {
+    scroll-margin-top: 0;
+  }
+
+  #home {
+    min-height: 0 !important;
+    padding: 0 0 12mm !important;
+  }
+
+  #home img {
+    width: 42mm;
+    height: 56mm;
+    box-shadow: none;
+  }
+
+  article {
+    break-inside: avoid;
+  }
+
+  .name-display {
+    background: none;
+    color: #18181b !important;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
   }
 }
