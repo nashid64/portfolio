@@ -21,9 +21,11 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  Moon,
   Network,
   Printer,
   Search,
+  Sun,
   Terminal,
   X,
 } from "lucide-react";
@@ -68,10 +70,10 @@ function Reveal({ children, className = "", delay = 0 }) {
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? false : { y: 8 }}
-      whileInView={{ y: 0 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: reduceMotion ? 0 : 0.24, delay, ease: "easeOut" }}
+      transition={{ duration: reduceMotion ? 0 : 0.3, delay, ease: "easeOut" }}
     >
       {children}
     </motion.div>
@@ -85,8 +87,8 @@ function SocialLink({ label, url, compact = false }) {
   return (
     <a
       aria-label={label}
-      className={`inline-flex items-center gap-2 rounded-full border border-zinc-800/80 bg-zinc-900/70 text-zinc-300 transition hover:border-zinc-600 hover:bg-zinc-800 hover:text-zinc-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 ${
-        compact ? "p-2.5" : "px-4 py-2.5 text-sm"
+      className={`glass-control inline-flex items-center gap-2 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+        compact ? "p-2" : "px-3.5 py-2 text-sm"
       }`}
       href={url}
       rel="noreferrer"
@@ -99,25 +101,33 @@ function SocialLink({ label, url, compact = false }) {
   );
 }
 
-function SectionHeading({ eyebrow, title, description, number, titleId }) {
+function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  number,
+  titleId,
+  accentClass,
+  accentLineClass,
+}) {
   return (
-    <div className="mb-9 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-7 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-teal-700/80">
-          <span className="h-px w-6 bg-teal-700/60" />
+        <p className={`mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] ${accentClass || "accent-text-soft"}`}>
+          <span className={`h-px w-6 ${accentLineClass || "accent-line"}`} />
           {eyebrow}
         </p>
-        <h2 className="text-3xl font-semibold tracking-[-0.045em] text-zinc-100 sm:text-4xl" id={titleId}>
+        <h2 className="text-2xl font-semibold leading-tight tracking-[-0.04em] text-zinc-100 sm:text-3xl" id={titleId}>
           {title}
         </h2>
       </div>
       {description && (
-        <p className="max-w-md text-sm leading-7 text-zinc-400 sm:text-right">
+        <p className="max-w-md text-sm leading-6 text-zinc-400 sm:text-right">
           {description}
         </p>
       )}
       {number && (
-        <span className="hidden font-mono text-sm text-zinc-600 sm:block">
+        <span className="hidden font-mono text-sm text-zinc-400 sm:block">
           {number}
         </span>
       )}
@@ -128,55 +138,48 @@ function SectionHeading({ eyebrow, title, description, number, titleId }) {
 function ProjectCard({
   project,
   index,
-  gridClass,
   highlighted,
   hasSkillFilter,
   onInspect,
 }) {
   return (
-    <Reveal className={gridClass} delay={(index % 2) * 0.04}>
+    <Reveal delay={(index % 2) * 0.04}>
       <article
-        className={`flex h-full flex-col border-t-2 bg-white p-6 transition-colors duration-200 sm:p-8 ${
-          highlighted
-            ? "border-teal-700 bg-teal-50/60"
-            : hasSkillFilter
-              ? "border-zinc-800 opacity-50"
-              : project.featured
-                ? "border-teal-700"
-                : "border-zinc-800"
-        }`}
+        className={`project-card flex h-full flex-col p-5 ${
+          highlighted ? "project-card-highlighted" : ""
+        } ${hasSkillFilter && !highlighted ? "project-card-muted" : ""}`}
       >
-        <div className="mb-6 flex items-start justify-between gap-4">
+        <div className="mb-4 flex items-start justify-between gap-3">
           <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-zinc-500">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-700/70" />
+            <span className="project-category-dot h-1.5 w-1.5 rounded-full" />
             {project.category}
           </span>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             {project.status && (
-              <span className="rounded-full bg-amber-50 px-2.5 py-1 font-mono text-[11px] text-amber-900">
+              <span className="status-badge rounded-full px-2.5 py-1 font-mono text-[11px]">
                 {project.status}
               </span>
             )}
             {project.featured && (
-              <span className="font-mono text-[11px] uppercase tracking-wider text-teal-800">
+              <span className="project-selected rounded-full px-2 py-1 font-mono text-[10px] uppercase tracking-wider">
                 Selected
               </span>
             )}
-            <span className="font-mono text-xs text-zinc-500">
+            <span className="font-mono text-[11px] text-zinc-500">
               {String(index + 1).padStart(2, "0")}
             </span>
           </div>
         </div>
-        <h3 className="mb-3 text-xl font-semibold tracking-tight text-zinc-100 sm:text-[1.35rem]">
+        <h3 className="mb-2 text-lg font-semibold leading-snug tracking-tight text-zinc-100">
           {project.title}
         </h3>
-        <p className="flex-1 text-sm leading-7 text-zinc-400">
+        <p className="line-clamp-3 flex-1 text-sm leading-6 text-zinc-400">
           {project.description}
         </p>
-        <ul aria-label={`${project.title} technologies`} className="mt-6 flex flex-wrap gap-2">
+        <ul aria-label={`${project.title} technologies`} className="mt-4 flex flex-wrap gap-1.5">
           {project.techStack.map((technology) => (
             <li
-              className="rounded-sm bg-zinc-900 px-2 py-1 font-mono text-[11px] text-zinc-500"
+              className="project-tech-pill rounded-full px-2.5 py-0.5 text-xs text-zinc-300"
               key={technology}
             >
               {technology}
@@ -184,14 +187,14 @@ function ProjectCard({
           ))}
         </ul>
         {project.statusNote && (
-          <p className="mt-5 border-l-2 border-amber-500 pl-3 text-sm leading-6 text-zinc-500">
+          <p className="mt-3 border-l-2 accent-border pl-3 text-xs leading-5 text-zinc-400">
             {project.statusNote}
           </p>
         )}
-        <div className="mt-6 flex flex-wrap gap-2 border-t border-zinc-800 pt-5">
+        <div className="project-card-footer mt-4 flex flex-wrap gap-1.5 border-t pt-3">
           {project.links.map((link) => (
             <a
-              className="inline-flex min-h-10 items-center gap-2 bg-zinc-900 px-3.5 text-xs font-medium text-zinc-300 transition-colors hover:bg-teal-50 hover:text-teal-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+              className="project-link inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium"
               href={link.url}
               key={link.label}
               rel="noreferrer"
@@ -204,7 +207,7 @@ function ProjectCard({
           ))}
           <button
             aria-haspopup="dialog"
-            className="inline-flex min-h-10 items-center gap-2 px-3.5 text-xs font-medium text-teal-800 transition-colors hover:bg-teal-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+            className="project-link project-link-secondary inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium"
             onClick={() => onInspect(project)}
             title={`View architecture and highlights for ${project.title}`}
             type="button"
@@ -232,6 +235,7 @@ export default function Portfolio() {
   const commandDialogRef = useRef(null);
   const commandSearchRef = useRef(null);
   const cvDialogRef = useRef(null);
+  const themeTransitionTimeoutRef = useRef(null);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -239,6 +243,15 @@ export default function Portfolio() {
     const timer = window.setTimeout(() => setNotice(""), 3000);
     return () => window.clearTimeout(timer);
   }, [notice]);
+
+  useEffect(
+    () => () => {
+      if (themeTransitionTimeoutRef.current !== null) {
+        window.clearTimeout(themeTransitionTimeoutRef.current);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     const dialog = projectDialogRef.current;
@@ -310,6 +323,28 @@ export default function Portfolio() {
     setProjectFilter("all");
   }
 
+  function toggleTheme() {
+    const root = document.documentElement;
+    const nextTheme =
+      root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.themeTransitioning = "true";
+    root.dataset.theme = nextTheme;
+
+    if (themeTransitionTimeoutRef.current !== null) {
+      window.clearTimeout(themeTransitionTimeoutRef.current);
+    }
+    themeTransitionTimeoutRef.current = window.setTimeout(() => {
+      delete root.dataset.themeTransitioning;
+      themeTransitionTimeoutRef.current = null;
+    }, 300);
+
+    try {
+      window.localStorage.setItem("portfolio-theme", nextTheme);
+    } catch {
+      setNotice("Theme changed, but your preference could not be saved.");
+    }
+  }
+
   const visibleProjects = projects.filter(
     (project) => projectFilter === "all" || project.group === projectFilter,
   );
@@ -370,7 +405,7 @@ export default function Portfolio() {
       </a>
 
       {/* Edit the sticky site navigation here; its links are configured above. */}
-      <header className="site-nav sticky top-0 z-50 border-b border-zinc-800/70 bg-white/95 print:hidden">
+      <header className="site-nav nav-surface sticky top-0 z-50 border-b border-zinc-800/70 print:hidden">
         <nav
           aria-label="Main navigation"
           className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-3 px-5 sm:px-8"
@@ -380,7 +415,7 @@ export default function Portfolio() {
             className="group flex items-center gap-2.5"
             href="#home"
           >
-            <span className="grid h-8 w-8 place-items-center border border-zinc-700/80 bg-zinc-900 text-[10px] font-semibold tracking-wide text-teal-800 transition group-hover:border-teal-700/50">
+            <span className="glass-control grid h-8 w-8 place-items-center rounded-lg text-[10px] font-semibold tracking-wide accent-text">
               {personalInfo.initials}
             </span>
             <span className="hidden text-sm font-medium tracking-tight text-zinc-200 sm:block">
@@ -390,7 +425,7 @@ export default function Portfolio() {
           <div className="flex min-w-0 flex-1 items-center justify-end gap-4 overflow-x-auto pl-2 sm:gap-7">
             {navigation.map(([label, href]) => (
               <a
-                className="whitespace-nowrap py-2 text-xs font-medium text-zinc-400 transition hover:text-zinc-950 sm:text-sm"
+                className="whitespace-nowrap py-2 text-xs font-medium text-zinc-400 transition hover:text-zinc-100 sm:text-sm"
                 href={href}
                 key={label}
                 title={`Jump to ${label}`}
@@ -400,9 +435,27 @@ export default function Portfolio() {
             ))}
           </div>
           <button
+            aria-label="Toggle light and dark mode"
+            className="glass-control accent-hover grid h-10 w-10 shrink-0 place-items-center rounded-full text-zinc-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            onClick={toggleTheme}
+            title="Toggle light and dark mode"
+            type="button"
+          >
+            <Sun
+              aria-hidden="true"
+              className="theme-icon-dark"
+              size={17}
+            />
+            <Moon
+              aria-hidden="true"
+              className="theme-icon-light"
+              size={17}
+            />
+          </button>
+          <button
             aria-haspopup="dialog"
             aria-label="Open quick-jump menu (Ctrl+K or Command+K)"
-            className="inline-flex h-10 shrink-0 items-center gap-2 border border-zinc-800 px-2.5 text-xs font-medium text-zinc-600 transition-colors hover:border-teal-700 hover:text-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 sm:px-3"
+            className="glass-control accent-hover inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-3 text-xs font-medium text-zinc-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
             onClick={() => {
               setCommandQuery("");
               setCommandOpen(true);
@@ -421,21 +474,68 @@ export default function Portfolio() {
         {/* Hero: portrait, introduction, CV access action, and primary action. */}
         <section
           aria-labelledby="hero-title"
-          className="relative flex min-h-[calc(100svh-68px)] items-center overflow-hidden px-5 py-14 sm:px-8 lg:py-20"
+          className="relative flex min-h-[70svh] items-center overflow-hidden px-5 py-8 sm:px-8 sm:py-10 lg:py-12"
           id="home"
         >
+          <div aria-hidden="true" className="hero-wallpaper">
+            <div className="hero-sky hero-sky-night" />
+            <div className="hero-sky hero-sky-day" />
+            <svg
+              className="hero-celestial-art"
+              fill="none"
+              viewBox="0 0 600 600"
+            >
+              <defs>
+                <radialGradient id="hero-sun-glow">
+                  <stop offset="0" stopColor="#fbbf24" stopOpacity="0.22" />
+                  <stop offset="1" stopColor="#fbbf24" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id="hero-sun-core" cx="35%" cy="30%">
+                  <stop offset="0" stopColor="#fff7cc" />
+                  <stop offset="1" stopColor="#f59e0b" />
+                </radialGradient>
+                <radialGradient id="hero-moon-glow">
+                  <stop offset="0" stopColor="#93c5fd" stopOpacity="0.24" />
+                  <stop offset="1" stopColor="#2563eb" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+              <g className="hero-celestial-sun">
+                <circle cx="300" cy="300" r="238" fill="url(#hero-sun-glow)" />
+                <path
+                  className="hero-sun-rays"
+                  d="M300 184v-30m0 292v-30m116-116h30m-292 0h30m198-82 21-21m-206 206 21-21m164 0 21 21M219 219l-21-21"
+                />
+                <circle
+                  cx="300"
+                  cy="300"
+                  r="72"
+                  fill="url(#hero-sun-core)"
+                />
+              </g>
+              <g className="hero-celestial-moon">
+                <circle cx="300" cy="300" r="238" fill="url(#hero-moon-glow)" />
+                <path
+                  className="hero-moon-shape"
+                  d="M363 191c-29-24-72-22-99 5-34 34-31 90 7 121 37 31 89 20 111-18-27 22-68 18-91-9-28-33-15-80 21-100 16-9 35-10 51 1Z"
+                />
+                <g className="hero-night-stars">
+                  <path d="M398 310v12m-6-6h12M206 302v9m-4.5-4.5h9M437 179v8m-4-4h8" />
+                </g>
+              </g>
+            </svg>
+          </div>
           <div
-            className="mx-auto flex w-full max-w-6xl flex-col-reverse items-center gap-8 md:flex-row md:gap-12 lg:gap-16"
+            className="relative z-10 mx-auto flex w-full max-w-6xl flex-col-reverse items-center gap-6 md:flex-row md:gap-9"
           >
             <div className="w-full max-w-[11rem] shrink-0 sm:max-w-[13rem] lg:max-w-[14rem]">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
+              <div className="glass-frame relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-zinc-900">
                 {portraitFailed ? (
                   <div
                     aria-label={`Portrait unavailable for ${personalInfo.name}`}
                     className="grid h-full w-full place-items-center text-center"
                     role="img"
                   >
-                    <span className="font-mono text-2xl font-semibold tracking-widest text-teal-800">
+                    <span className="font-mono text-2xl font-semibold tracking-widest accent-text">
                       {personalInfo.initials}
                     </span>
                   </div>
@@ -456,15 +556,15 @@ export default function Portfolio() {
               </p>
             </div>
             <div className="w-full max-w-2xl text-center md:text-left">
-              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-3.5 py-2 text-xs font-medium text-zinc-300 sm:mb-2 sm:px-2 sm:py-1 sm:text-[11px] lg:mb-5 lg:px-3.5 lg:py-2 lg:text-xs">
-                <MapPin aria-hidden="true" className="text-teal-700" size={14} />
+              <p className="hero-location glass-badge mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium sm:mb-2">
+                <MapPin aria-hidden="true" className="accent-text" size={14} />
                 {personalInfo.location}
               </p>
-              <p className="mb-4 text-sm font-medium tracking-wide text-teal-700/90 sm:mb-2 sm:text-xs sm:leading-4 lg:mb-4 lg:text-sm lg:leading-normal">
+              <p className="hero-tagline mb-2 text-xs font-medium tracking-wide accent-text sm:text-sm">
                 {personalInfo.tagline}
               </p>
               <h1
-                className="name-display max-w-3xl text-5xl font-semibold leading-[1.04] tracking-[-0.06em] sm:text-4xl md:text-5xl lg:text-7xl"
+                className="name-display max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-6xl"
                 id="hero-title"
               >
                 {personalInfo.name.split(" ").slice(0, 2).join(" ")}
@@ -473,13 +573,13 @@ export default function Portfolio() {
                   {personalInfo.name.split(" ").slice(2).join(" ")}
                 </span>
               </h1>
-              <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-zinc-600 md:mx-0 lg:text-lg lg:leading-8">
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-zinc-400 md:mx-0 sm:text-base">
                 {personalInfo.bio}
               </p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-3 sm:gap-2 md:justify-start lg:mt-8 lg:gap-3">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2 md:justify-start">
                 <button
                   aria-haspopup="dialog"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white transition hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 sm:min-h-10 sm:px-3 sm:text-xs lg:min-h-12 lg:px-5 lg:text-sm"
+                  className="glass-primary inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                   onClick={openCvDialog}
                   title="Open CV sharing options"
                   type="button"
@@ -488,20 +588,20 @@ export default function Portfolio() {
                   View / print CV
                 </button>
                 <a
-                  className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900/50 px-5 text-sm font-medium text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-400 sm:min-h-10 sm:px-3 sm:text-xs lg:min-h-12 lg:px-5 lg:text-sm"
+                  className="glass-control inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                   href="#work"
                 >
                   Explore my work
                   <ArrowDown aria-hidden="true" size={15} />
                 </a>
               </div>
-              <div className="mt-7 flex flex-wrap justify-center gap-2 md:justify-start">
+              <div className="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
                 {personalInfo.socialLinks.map((social) => (
                   <SocialLink {...social} key={social.label} />
                 ))}
                 <a
                   aria-label={`Email ${personalInfo.name}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-zinc-800/80 bg-zinc-900/70 px-4 py-2.5 text-sm text-zinc-300 transition hover:border-zinc-600 hover:bg-zinc-800 hover:text-zinc-950"
+                  className="glass-control inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs text-zinc-300"
                   href={`mailto:${personalInfo.email}`}
                   title={`Email ${personalInfo.name}`}
                 >
@@ -511,16 +611,12 @@ export default function Portfolio() {
               </div>
             </div>
           </div>
-          <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600 lg:flex">
-            Scroll to explore
-            <span className="h-8 w-px bg-zinc-600" />
-          </div>
         </section>
 
         {/* Project cards are generated from the projects array in portfolioData.js. */}
         <section
           aria-labelledby="work-heading"
-          className="section-anchor mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28"
+          className="section-anchor mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16"
           id="work"
         >
           <Reveal>
@@ -530,21 +626,19 @@ export default function Portfolio() {
               number="01 / 05"
               title="Selected engineering work"
               titleId="work-heading"
+              accentClass="accent-text-soft"
+              accentLineClass="accent-line"
             />
           </Reveal>
           <div
             aria-label="Filter projects by area"
-            className="mb-8 flex flex-wrap gap-2"
+            className="mb-5 flex flex-wrap gap-2"
             role="group"
           >
             {projectFilters.map((filter) => (
               <button
                 aria-pressed={projectFilter === filter.value}
-                className={`min-h-10 border px-3.5 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
-                  projectFilter === filter.value
-                    ? "border-teal-800 bg-teal-800 text-white"
-                    : "border-zinc-800 bg-white text-zinc-600 hover:border-teal-700 hover:text-teal-800"
-                }`}
+                className="project-filter min-h-10 rounded-full px-3.5 text-sm transition-colors"
                 key={filter.value}
                 onClick={() => {
                   setProjectFilter(filter.value);
@@ -557,48 +651,33 @@ export default function Portfolio() {
               </button>
             ))}
           </div>
-          <p aria-live="polite" className="mb-4 font-mono text-xs text-zinc-500">
+          <p aria-live="polite" className="mb-3 font-mono text-xs text-zinc-500">
             {visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}
             {activeSkill ? ` · Highlighted skill: ${activeSkill}` : ""}
           </p>
-          <div className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-12">
-            {visibleProjects.map((project) => {
-              const isFiltered = projectFilter !== "all";
-              const gridClass =
-                visibleProjects.length === 1
-                  ? "md:col-span-2 lg:col-span-12"
-                  : isFiltered
-                    ? "md:col-span-1 lg:col-span-6"
-                    : project.featured === "primary"
-                      ? "md:col-span-2 lg:col-span-8"
-                      : project.featured === "secondary"
-                        ? "md:col-span-1 lg:col-span-4"
-                        : "md:col-span-1 lg:col-span-6";
-
-              return (
-                <ProjectCard
-                  gridClass={gridClass}
-                  highlighted={Boolean(
-                    activeSkill && project.techStack.includes(activeSkill),
-                  )}
-                  hasSkillFilter={Boolean(activeSkill && relatedProjects.length > 0)}
-                  index={projects.indexOf(project)}
-                  key={project.title}
-                  onInspect={setSelectedProject}
-                  project={project}
-                />
-              );
-            })}
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {visibleProjects.map((project) => (
+              <ProjectCard
+                highlighted={Boolean(
+                  activeSkill && project.techStack.includes(activeSkill),
+                )}
+                hasSkillFilter={Boolean(activeSkill && relatedProjects.length > 0)}
+                index={projects.indexOf(project)}
+                key={project.title}
+                onInspect={setSelectedProject}
+                project={project}
+              />
+            ))}
           </div>
         </section>
 
         {/* Skill cards are generated from skillGroups in portfolioData.js. */}
         <section
           aria-labelledby="expertise-heading"
-          className="section-anchor border-y border-zinc-800/50 bg-zinc-950/40"
+          className="glass-band section-anchor border-y"
           id="expertise"
         >
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
             <Reveal>
               <SectionHeading
                 description="Languages, frameworks, hardware, and systems used in projects and coursework."
@@ -608,14 +687,14 @@ export default function Portfolio() {
                 titleId="expertise-heading"
               />
             </Reveal>
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {skillGroups.map((group, index) => {
                 const Icon = skillIcons[index];
                 return (
                   <Reveal delay={(index % 3) * 0.06} key={group.title}>
-                    <article className="editorial-panel h-full border-t-2 border-zinc-800 p-5 sm:p-6">
-                      <div className="mb-5 flex items-center gap-3">
-                        <span className="grid h-9 w-9 place-items-center bg-teal-50 text-teal-800">
+                    <article className="editorial-panel h-full p-4 sm:p-5">
+                      <div className="mb-4 flex items-center gap-3">
+                        <span className="glass-badge grid h-9 w-9 place-items-center rounded-xl">
                           <Icon aria-hidden="true" size={17} />
                         </span>
                         <h3 className="text-sm font-semibold text-zinc-100">
@@ -627,10 +706,10 @@ export default function Portfolio() {
                           <li key={skill}>
                             <button
                               aria-pressed={activeSkill === skill}
-                              className={`min-h-9 border px-2.5 py-1.5 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
+                              className={`skill-chip min-h-9 rounded-full px-3 py-1 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
                                 activeSkill === skill
-                                  ? "border-teal-800 bg-teal-800 text-white"
-                                  : "border-zinc-800 bg-white text-zinc-600 hover:border-teal-700 hover:text-teal-800"
+                                  ? "skill-chip-active"
+                                  : "glass-control accent-hover"
                               }`}
                               onClick={() => selectSkill(skill)}
                               title={`Highlight projects using ${skill}`}
@@ -649,9 +728,9 @@ export default function Portfolio() {
             {activeSkill && (
               <div
                 aria-live="polite"
-                className="mt-8 flex flex-col gap-3 border-l-2 border-teal-700 pl-4 sm:flex-row sm:items-center sm:justify-between"
+                className="mt-6 flex flex-col gap-3 border-l-2 accent-border pl-4 sm:flex-row sm:items-center sm:justify-between"
               >
-                <p className="text-sm leading-6 text-zinc-600">
+                <p className="text-sm leading-6 text-zinc-400">
                   <strong className="font-semibold text-zinc-100">{activeSkill}:</strong>{" "}
                   {relatedProjects.length
                     ? `used in ${relatedProjects.map((project) => project.title).join(", ")}.`
@@ -659,7 +738,7 @@ export default function Portfolio() {
                 </p>
                 {relatedProjects.length > 0 && (
                   <button
-                    className="min-h-9 shrink-0 text-left text-sm font-medium text-teal-800 underline decoration-teal-700/40 underline-offset-4 hover:text-teal-950 sm:text-right"
+                    className="min-h-9 shrink-0 text-left text-sm font-medium accent-text underline accent-decoration underline-offset-4 sm:text-right"
                     onClick={() => jumpToSection("work")}
                     title={`Show projects using ${activeSkill}`}
                     type="button"
@@ -675,7 +754,7 @@ export default function Portfolio() {
         {/* Publication details come from the research object in portfolioData.js. */}
         <section
           aria-labelledby="research-section-heading"
-          className="section-anchor mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28"
+          className="section-anchor mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16"
           id="research"
         >
           <Reveal>
@@ -687,23 +766,23 @@ export default function Portfolio() {
             />
           </Reveal>
           <Reveal>
-            <article className="editorial-panel border-y border-zinc-800 py-6 sm:py-8">
-              <div className="relative flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+            <article className="editorial-panel p-5 sm:p-6">
+              <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="max-w-3xl">
-                  <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-zinc-700/80 bg-zinc-900/70 px-3 py-1.5 text-xs text-zinc-300">
-                    <BookOpen aria-hidden="true" className="text-teal-700" size={14} />
+                  <span className="glass-badge mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs">
+                    <BookOpen aria-hidden="true" className="accent-text" size={14} />
                     {research.venue}
                   </span>
                   <h3
-                    className="text-xl font-semibold leading-snug tracking-tight text-zinc-100 sm:text-2xl"
+                    className="text-lg font-semibold leading-snug tracking-tight text-zinc-100 sm:text-xl"
                     id="research-heading"
                   >
                     {research.title}
                   </h3>
-                  <p className="mt-4 text-sm text-zinc-500">{research.date}</p>
+                  <p className="mt-3 text-xs text-zinc-500">{research.date}</p>
                 </div>
                 <a
-                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-zinc-700 px-4 text-sm font-medium text-zinc-200 transition hover:border-teal-700/40 hover:bg-teal-700/[0.06] hover:text-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                  className="glass-control accent-hover inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                   href={research.url}
                   rel="noreferrer"
                   target="_blank"
@@ -720,10 +799,10 @@ export default function Portfolio() {
         {/* Education and certification details come from portfolioData.js. */}
         <section
           aria-labelledby="about-heading"
-          className="section-anchor border-y border-zinc-800/50 bg-zinc-950/40"
+          className="glass-band section-anchor border-y"
           id="about"
         >
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
             <Reveal>
               <SectionHeading
                 eyebrow="Background"
@@ -734,14 +813,14 @@ export default function Portfolio() {
             </Reveal>
             <div className="grid gap-4 md:grid-cols-2">
               <Reveal>
-                <article className="editorial-panel h-full border-t-2 border-zinc-800 p-6 sm:p-8">
-                  <span className="mb-6 grid h-10 w-10 place-items-center bg-teal-50 text-teal-800">
+                <article className="editorial-panel h-full p-5">
+                  <span className="glass-badge mb-4 grid h-9 w-9 place-items-center rounded-xl">
                     <GraduationCap aria-hidden="true" size={19} />
                   </span>
                   <p className="mb-2 text-xs font-medium uppercase tracking-[0.17em] text-zinc-500">
                     Education
                   </p>
-                  <h3 className="text-lg font-semibold leading-snug text-zinc-100">
+                  <h3 className="text-base font-semibold leading-snug text-zinc-100">
                     {education.degree}
                   </h3>
                   <p className="mt-3 text-sm leading-6 text-zinc-400">
@@ -750,14 +829,14 @@ export default function Portfolio() {
                 </article>
               </Reveal>
               <Reveal delay={0.08}>
-                <article className="editorial-panel h-full border-t-2 border-zinc-800 p-6 sm:p-8">
-                  <span className="mb-6 grid h-10 w-10 place-items-center bg-teal-50 text-teal-800">
+                <article className="editorial-panel h-full p-5">
+                  <span className="glass-badge mb-4 grid h-9 w-9 place-items-center rounded-xl">
                     <Award aria-hidden="true" size={19} />
                   </span>
                   <p className="mb-2 text-xs font-medium uppercase tracking-[0.17em] text-zinc-500">
                     Certification
                   </p>
-                  <h3 className="text-lg font-semibold leading-snug text-zinc-100">
+                  <h3 className="text-base font-semibold leading-snug text-zinc-100">
                     {certification.title}
                   </h3>
                   <p className="mt-3 text-sm leading-6 text-zinc-400">
@@ -773,27 +852,27 @@ export default function Portfolio() {
         {/* Update contact copy and links here; profile details come from portfolioData.js. */}
         <section
           aria-labelledby="contact-heading"
-          className="section-anchor mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28"
+          className="section-anchor mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16"
           id="contact"
         >
           <Reveal>
-            <div className="relative border-t border-zinc-700 py-8 sm:py-10">
-              <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div className="relative border-t border-zinc-700 py-6 sm:py-8">
+              <div className="relative grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
                 <div>
-                  <p className="mb-4 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-teal-700/80">
-                    <span className="h-px w-6 bg-teal-700/60" />
+                  <p className="mb-3 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] accent-text-soft">
+                    <span className="h-px w-6 accent-line" />
                     Contact
                   </p>
                   <h2
-                    className="max-w-2xl text-3xl font-semibold leading-tight tracking-[-0.045em] text-zinc-100 sm:text-5xl"
+                    className="max-w-2xl text-2xl font-semibold leading-tight tracking-[-0.04em] text-zinc-100 sm:text-4xl"
                     id="contact-heading"
                   >
                     Software, systems, and engineering.
                   </h2>
-                  <p className="mt-5 max-w-xl text-sm leading-7 text-zinc-400 sm:text-base">
+                  <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-400">
                     Open to conversations about software, hardware, and engineering opportunities.
                   </p>
-                  <div className="mt-7 flex flex-wrap gap-2">
+                  <div className="mt-5 flex flex-wrap gap-2">
                     {personalInfo.socialLinks.map((social) => (
                       <SocialLink {...social} compact key={social.label} />
                     ))}
@@ -801,18 +880,18 @@ export default function Portfolio() {
                 </div>
                 <div className="w-full space-y-3 lg:w-[320px]">
                   <a
-                    className="flex h-12 w-full min-w-0 items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 text-sm text-zinc-200 transition hover:border-zinc-600"
+                    className="glass-control flex h-11 w-full min-w-0 items-center gap-3 rounded-2xl px-4 text-sm text-zinc-200"
                     href={`mailto:${personalInfo.email}`}
                     title={`Email ${personalInfo.name}`}
                   >
-                    <Mail aria-hidden="true" className="shrink-0 text-teal-700" size={17} />
+                    <Mail aria-hidden="true" className="shrink-0 accent-text" size={17} />
                     <span className="min-w-0 truncate" title={personalInfo.email}>
                       {personalInfo.email}
                     </span>
                   </a>
                   <button
                     aria-label="Copy email address"
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-zinc-100 px-4 text-sm font-semibold text-zinc-950 transition hover:bg-teal-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200"
+                    className="glass-primary flex h-11 w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                     onClick={copyEmail}
                     title="Copy email address to clipboard"
                     type="button"
@@ -842,7 +921,7 @@ export default function Portfolio() {
           aria-describedby="cv-dialog-description"
           aria-labelledby="cv-dialog-title"
           aria-modal="true"
-          className="no-print m-auto max-h-[85vh] w-[min(92vw,34rem)] overflow-y-auto rounded-xl border border-zinc-800 bg-white p-0 text-zinc-100 shadow-none backdrop:bg-zinc-950/40"
+          className="glass-dialog no-print m-auto max-h-[85vh] w-[min(92vw,34rem)] overflow-y-auto p-0 text-zinc-100 backdrop:bg-zinc-950/70"
           id="cv-dialog"
           onClick={(event) => {
             if (event.target === event.currentTarget) event.currentTarget.close();
@@ -851,10 +930,10 @@ export default function Portfolio() {
           ref={cvDialogRef}
           role="dialog"
         >
-          <div className="p-6 sm:p-8">
-            <div className="mb-5 flex items-start justify-between gap-5">
+          <div className="p-5 sm:p-6">
+            <div className="mb-4 flex items-start justify-between gap-4">
               <div>
-                <p className="mb-2 font-mono text-xs uppercase tracking-wider text-teal-800">
+                <p className="mb-2 font-mono text-xs uppercase tracking-wider accent-text">
                   CV access
                 </p>
                 <h2
@@ -867,7 +946,7 @@ export default function Portfolio() {
               <button
                 aria-label="Close CV sharing options"
                 autoFocus
-                className="grid h-10 w-10 shrink-0 place-items-center border border-zinc-800 text-zinc-600 transition-colors hover:bg-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                className="glass-control grid h-10 w-10 shrink-0 place-items-center rounded-full text-zinc-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 onClick={() => cvDialogRef.current?.close()}
                 title="Close CV sharing options"
                 type="button"
@@ -876,19 +955,19 @@ export default function Portfolio() {
               </button>
             </div>
             <p
-              className="text-sm leading-7 text-zinc-600"
+              className="text-sm leading-7 text-zinc-400"
               id="cv-dialog-description"
             >
               I share my full, print-ready CV on request. Email or message me on
               LinkedIn, and I’ll send it directly.
             </p>
-            <div className="mt-6 border border-zinc-800 bg-zinc-50 p-4">
+            <div className="editorial-panel mt-5 p-4">
               <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
                 Email
               </p>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <a
-                  className="break-all text-sm font-medium text-teal-800 underline decoration-teal-700/40 underline-offset-4 hover:text-teal-950"
+                  className="break-all text-sm font-medium accent-text underline accent-decoration underline-offset-4"
                   href={`mailto:${personalInfo.email}`}
                   title={`Email ${personalInfo.name}`}
                 >
@@ -896,7 +975,7 @@ export default function Portfolio() {
                 </a>
                 <button
                   aria-label={`Copy ${personalInfo.email} to clipboard`}
-                  className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 border border-zinc-700 bg-white px-3 text-sm font-medium text-zinc-700 transition-colors hover:border-teal-700 hover:text-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                  className="glass-control accent-hover inline-flex min-h-9 shrink-0 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                   onClick={() => copyEmail(setCvCopyStatus)}
                   title="Copy email address to clipboard"
                   type="button"
@@ -908,15 +987,15 @@ export default function Portfolio() {
             </div>
             <p
               aria-live="polite"
-              className="min-h-5 pt-2 text-xs text-teal-800"
+              className="min-h-5 pt-2 text-xs accent-text"
               role="status"
             >
               {cvCopyStatus}
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="mt-3 flex flex-wrap gap-2">
               <a
                 aria-label="Request a copy of my CV by email"
-                className="inline-flex min-h-10 items-center gap-2 bg-teal-800 px-4 text-sm font-medium text-white transition-colors hover:bg-teal-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                className="glass-primary inline-flex min-h-9 items-center gap-2 rounded-full px-4 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 href={`mailto:${personalInfo.email}?subject=${encodeURIComponent("Requesting a copy of your CV")}`}
                 title="Request a copy of my CV by email"
               >
@@ -928,7 +1007,7 @@ export default function Portfolio() {
                 .map((social) => (
                   <a
                     aria-label={`Contact ${personalInfo.name} on LinkedIn`}
-                    className="inline-flex min-h-10 items-center gap-2 border border-zinc-700 px-4 text-sm font-medium text-zinc-700 transition-colors hover:border-teal-700 hover:text-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                    className="glass-control accent-hover inline-flex min-h-9 items-center gap-2 rounded-full px-4 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                     href={social.url}
                     key={social.label}
                     rel="noreferrer"
@@ -949,17 +1028,17 @@ export default function Portfolio() {
           aria-labelledby="project-dialog-title"
           aria-describedby="project-dialog-description"
           aria-modal="true"
-          className="no-print m-auto max-h-[85vh] w-[min(92vw,44rem)] overflow-y-auto border border-zinc-800 bg-white p-0 text-zinc-100 shadow-2xl backdrop:bg-zinc-950/50"
+          className="glass-dialog no-print m-auto max-h-[85vh] w-[min(92vw,44rem)] overflow-y-auto p-0 text-zinc-100 backdrop:bg-zinc-950/70"
           onClick={(event) => {
             if (event.target === event.currentTarget) event.currentTarget.close();
           }}
           onClose={() => setSelectedProject(null)}
           ref={projectDialogRef}
         >
-          <div className="p-6 sm:p-9">
-            <div className="mb-7 flex items-start justify-between gap-6">
+          <div className="p-5 sm:p-6">
+            <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                <p className="mb-2 font-mono text-xs uppercase tracking-wider text-teal-800">
+                <p className="mb-2 font-mono text-xs uppercase tracking-wider accent-text">
                   {selectedProject.category}
                   {selectedProject.status ? ` · ${selectedProject.status}` : ""}
                 </p>
@@ -973,7 +1052,7 @@ export default function Portfolio() {
               <button
                 aria-label={`Close details for ${selectedProject.title}`}
                 autoFocus
-                className="grid h-10 w-10 shrink-0 place-items-center border border-zinc-800 text-zinc-600 hover:bg-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                className="glass-control grid h-10 w-10 shrink-0 place-items-center rounded-full text-zinc-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 onClick={() => projectDialogRef.current?.close()}
                 title="Close project details"
                 type="button"
@@ -981,28 +1060,28 @@ export default function Portfolio() {
                 <X aria-hidden="true" size={18} />
               </button>
             </div>
-            <p className="max-w-3xl text-sm leading-7 text-zinc-600" id="project-dialog-description">
+            <p className="max-w-3xl text-sm leading-7 text-zinc-400" id="project-dialog-description">
               {selectedProject.description}
             </p>
-            <h3 className="mb-3 mt-8 font-mono text-xs uppercase tracking-wider text-zinc-500">
+            <h3 className="mb-3 mt-5 font-mono text-xs uppercase tracking-wider text-zinc-500">
               Architecture / key highlights
             </h3>
             <ul className="space-y-3">
               {selectedProject.highlights.map((highlight) => (
                 <li className="flex gap-3 text-sm leading-6 text-zinc-400" key={highlight}>
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 bg-teal-700" />
+                  <span aria-hidden="true" className="accent-fill mt-2 h-1.5 w-1.5 shrink-0 rounded-full" />
                   {highlight}
                 </li>
               ))}
             </ul>
-            <div className="mt-8 border-t border-zinc-800 pt-5">
+            <div className="mt-5 border-t border-zinc-800 pt-4">
               <h3 className="mb-3 font-mono text-xs uppercase tracking-wider text-zinc-500">
                 Technologies
               </h3>
               <ul className="flex flex-wrap gap-2">
                 {selectedProject.techStack.map((technology) => (
                   <li
-                    className="bg-zinc-900 px-2.5 py-1.5 font-mono text-xs text-zinc-400"
+                    className="glass-badge rounded-full px-2.5 py-1 font-mono text-xs"
                     key={technology}
                   >
                     {technology}
@@ -1010,7 +1089,7 @@ export default function Portfolio() {
                 ))}
               </ul>
               {selectedProject.statusNote && (
-                <p className="mt-5 border-l-2 border-amber-500 pl-3 text-sm leading-6 text-zinc-600">
+                <p className="mt-4 border-l-2 accent-border pl-3 text-sm leading-6 text-zinc-400">
                   {selectedProject.statusNote}
                 </p>
               )}
@@ -1022,21 +1101,21 @@ export default function Portfolio() {
       <dialog
         aria-labelledby="command-dialog-title"
         aria-modal="true"
-        className="no-print m-auto max-h-[85vh] w-[min(92vw,38rem)] overflow-y-auto border border-zinc-800 bg-white p-0 text-zinc-100 shadow-2xl backdrop:bg-zinc-950/50"
+        className="glass-dialog no-print m-auto max-h-[85vh] w-[min(92vw,38rem)] overflow-y-auto p-0 text-zinc-100 backdrop:bg-zinc-950/70"
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
         onClose={() => setCommandOpen(false)}
         ref={commandDialogRef}
       >
-        <div className="p-4 sm:p-6">
+        <div className="p-4 sm:p-5">
           <div className="mb-4 flex items-center justify-between gap-4">
             <h2 className="font-semibold" id="command-dialog-title">
               Quick jump
             </h2>
             <button
               aria-label="Close quick-jump menu"
-              className="grid h-9 w-9 place-items-center text-zinc-500 hover:bg-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+              className="glass-control grid h-9 w-9 place-items-center rounded-full text-zinc-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               onClick={() => commandDialogRef.current?.close()}
               title="Close quick-jump menu"
               type="button"
@@ -1068,7 +1147,7 @@ export default function Portfolio() {
             {filteredCommands.map((command) => (
               <li key={command.id}>
                 <button
-                  className="flex min-h-12 w-full items-center justify-between gap-4 px-3 text-left hover:bg-teal-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700"
+                  className="glass-control flex min-h-10 w-full items-center justify-between gap-4 rounded-xl px-3 text-left focus-visible:outline focus-visible:outline-2"
                   onClick={() => runCommand(command)}
                   title={command.label}
                   type="button"
@@ -1087,14 +1166,14 @@ export default function Portfolio() {
 
       {/* Footer name and year are generated from the current date and profile data. */}
       <footer className="border-t border-zinc-800/70">
-        <div className="mx-auto max-w-6xl px-5 py-6 text-xs text-zinc-600 sm:px-8">
+        <div className="mx-auto max-w-6xl px-5 py-6 text-xs text-zinc-400 sm:px-8">
           <p>© {new Date().getFullYear()} {personalInfo.name} · Built with care.</p>
         </div>
       </footer>
 
       <div
         aria-live="polite"
-        className={`no-print fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm text-zinc-100 shadow-xl transition ${
+        className={`glass-control no-print fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-full px-4 py-3 text-sm text-zinc-100 ${
           notice ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
         }`}
         role="status"

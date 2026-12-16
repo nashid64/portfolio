@@ -1,4 +1,5 @@
 import "./globals.css";
+import Script from "next/script";
 
 // Update these values to change the browser tab title and search description.
 export const metadata = {
@@ -9,8 +10,17 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <body>
+        <Script id="portfolio-theme" strategy="beforeInteractive">
+          {`try {
+            if (localStorage.getItem("portfolio-theme") === "light") {
+              document.documentElement.dataset.theme = "light";
+            }
+          } catch {}`}
+        </Script>
+        {children}
+      </body>
     </html>
   );
 }
