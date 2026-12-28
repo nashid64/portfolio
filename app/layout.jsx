@@ -64,7 +64,8 @@ export default function RootLayout({ children }) {
         <a
           aria-label="Chat on WhatsApp"
           className="group fixed right-6 bottom-6 z-50 grid h-13 w-13 place-items-center rounded-full bg-white/90 p-2.5 shadow-lg backdrop-blur-md transition-transform duration-200 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-zinc-900/90 print:hidden"
-          href="https://wa.me"
+          
+          href="https://wa.me/8801789664859"
           rel="noreferrer"
           target="_blank"
           title="Message me on WhatsApp"
