@@ -48,6 +48,7 @@ export const projects = [
     title: "Factory Floor Traffic & Bay Interlock System",
     category: "Systems · Full-stack",
     group: "web",
+    note: "Free tier hosting! First load may have a cold start.",
     description:
       "Safety-critical simulation of a four-way factory-floor junction with a framework-independent Python domain engine, weighted queue scoring, oldest-first emergency preemption, and 8 FastAPI REST endpoints with audit logging.",
     techStack: ["Python", "FastAPI", "React", "SQLite", "pytest", "REST API"],
@@ -57,6 +58,10 @@ export const projects = [
       "Includes a React/Vite operator dashboard with live polling and pytest coverage for delayed-ACK recovery.",
     ],
     links: [
+      {
+        label: "Live Demo",
+        url: "https://factory-floor-traffic-bay-interlock.vercel.app/",
+      },
       {
         label: "GitHub",
         url: "https://github.com/nashid64/factory-floor-traffic-bay-interlock-system",
@@ -77,6 +82,10 @@ export const projects = [
       "The server changes Teams status and mirrors the state on the cube LEDs.",
     ],
     links: [
+      {
+        label: "Video Demo",
+        url: "https://www.youtube.com/shorts/Vhd2I8Dg2P8",
+      },
       {
         label: "GitHub",
         url: "https://github.com/nashid64/HobbyPR/tree/main/ESP32SmartCube",

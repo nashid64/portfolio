@@ -813,3 +813,17 @@ button {
 .whatsapp-ping {
   animation: whatsapp-ping-slow 5s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
+
+.horizon-h {
+  background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme="light"] .horizon-h {
+  background: linear-gradient(135deg, #09090b 0%, #475569 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

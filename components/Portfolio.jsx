@@ -209,6 +209,11 @@ function ProjectCard({
         <p className="line-clamp-3 flex-1 text-sm leading-6 text-zinc-400">
           {project.description}
         </p>
+        {project.note && (
+          <p className="mt-2 text-xs font-medium text-red-500 dark:text-red-400">
+            {project.note}
+          </p>
+        )}
         <ul
           aria-label={`${project.title} technologies`}
           className="mt-4 flex flex-wrap gap-1.5"
@@ -229,19 +234,27 @@ function ProjectCard({
         </ul>
         <div className="project-card-footer mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3">
           <div className="flex flex-wrap gap-1.5">
-            {project.links.map((link) => (
-              <a
-                className="project-link inline-flex min-h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-medium"
-                href={link.url}
-                key={link.label}
-                rel="noreferrer"
-                target="_blank"
-                title={`${project.title} — ${link.label}`}
-              >
-                {link.label}
-                <ArrowUpRight aria-hidden="true" size={13} />
-              </a>
-            ))}
+            {project.links.map((link) => {
+              const isHighlight =
+                link.label === "Live Demo" || link.label === "Video Demo";
+              return (
+                <a
+                  className={
+                    isHighlight
+                      ? "hero-gradient-btn inline-flex min-h-8 items-center gap-1 rounded-lg px-3 text-xs font-semibold shadow-sm"
+                      : "project-link inline-flex min-h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-medium"
+                  }
+                  href={link.url}
+                  key={link.label}
+                  rel="noreferrer"
+                  target="_blank"
+                  title={`${project.title} — ${link.label}`}
+                >
+                  {link.label}
+                  <ArrowUpRight aria-hidden="true" size={13} />
+                </a>
+              );
+            })}
           </div>
           <button
             aria-haspopup="dialog"
@@ -264,6 +277,28 @@ export default function Portfolio() {
   const [projectFilter, setProjectFilter] = useState("all");
   const [activeSkill, setActiveSkill] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [portraitOpen, setPortraitOpen] = useState(false);
+  const portraitRef = useRef(null);
+
+  useEffect(() => {
+    if (!portraitOpen) return;
+    const timer = setTimeout(() => setPortraitOpen(false), 3000);
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setPortraitOpen(false);
+    };
+    const onPointerDown = (e) => {
+      if (portraitRef.current && !portraitRef.current.contains(e.target)) {
+        setPortraitOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [portraitOpen]);
   const [commandOpen, setCommandOpen] = useState(false);
   const [commandQuery, setCommandQuery] = useState("");
   const [cvDialogOpen, setCvDialogOpen] = useState(false);
@@ -449,7 +484,7 @@ export default function Portfolio() {
         >
           {navigation.map(([label, href]) => (
             <a
-              className="liquid-glass-pill shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold tracking-tight text-zinc-100 transition hover:scale-[1.03] hover:text-white sm:px-5 sm:py-2.5 sm:text-[15px]"
+              className="liquid-glass-pill shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold tracking-tight text-zinc-100 transition hover:scale-[1.03] hover:text-white sm:px-5 sm:py-2.5 sm:text-[15px]"
               href={href}
               key={label}
               title={`Jump to ${label}`}
@@ -459,7 +494,7 @@ export default function Portfolio() {
           ))}
           <button
             aria-label="Toggle light and dark mode"
-            className="liquid-glass-pill accent-hover grid h-10 w-10 shrink-0 place-items-center rounded-full text-zinc-100 transition hover:scale-[1.05] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:h-11 sm:w-11"
+            className="liquid-glass-pill accent-hover grid h-8 w-8 shrink-0 place-items-center rounded-full text-zinc-100 transition hover:scale-[1.05] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:h-11 sm:w-11"
             onClick={toggleTheme}
             title="Toggle light and dark mode"
             type="button"
@@ -474,18 +509,44 @@ export default function Portfolio() {
         {/* Hero: full-width introduction, CV access action, and primary action. */}
         <section
           aria-label="Introduction"
-          className="relative -mt-2 overflow-hidden px-5 pt-0 pb-10 sm:-mt-4 sm:px-8 sm:pb-14 lg:-mt-6 lg:pb-16"
+          className="relative mt-4 overflow-hidden px-5 pt-0 pb-10 sm:px-8 sm:pb-14 md:-mt-4 lg:-mt-6 lg:pb-16"
           id="home"
         >
-          <div className="relative z-10 mx-auto flex w-full max-w-[90rem] min-w-0 flex-row items-center justify-between gap-4 sm:gap-8 lg:gap-12">
+          <div className="relative z-10 mx-auto flex w-full max-w-[90rem] min-w-0 flex-col items-center justify-between gap-8 md:flex-row md:gap-8 lg:gap-12">
             <div className="min-w-0 flex-1 text-left">
               <div className="mb-3 flex items-center gap-3 sm:gap-4">
-                <div className="relative z-30 h-[clamp(3.25rem,6vw,5rem)] w-[clamp(3.25rem,6vw,5rem)] shrink-0 origin-top-left overflow-hidden rounded-full border border-zinc-700/60 shadow-md transition-all duration-300 ease-out hover:translate-x-3 hover:translate-y-3 hover:scale-[1.85] hover:shadow-2xl">
-                  <img
-                    alt={personalInfo.name}
-                    className="h-full w-full object-cover object-top"
-                    src="/nashid-portrait.png"
-                  />
+                <div className="relative shrink-0" ref={portraitRef}>
+                  <button
+                    aria-expanded={portraitOpen}
+                    aria-label={
+                      portraitOpen
+                        ? `Close photo of ${personalInfo.name}`
+                        : `Zoom photo of ${personalInfo.name}`
+                    }
+                    className={`relative h-[clamp(3.25rem,6vw,5rem)] w-[clamp(3.25rem,6vw,5rem)] origin-top-left overflow-hidden rounded-full border border-zinc-700/60 shadow-md transition-all duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                      portraitOpen
+                        ? "z-40 translate-x-4 translate-y-4 scale-[2.35] cursor-zoom-out shadow-2xl"
+                        : "z-10 cursor-zoom-in hover:opacity-90"
+                    }`}
+                    onClick={() => setPortraitOpen((prev) => !prev)}
+                    type="button"
+                  >
+                    <img
+                      alt={personalInfo.name}
+                      className="h-full w-full object-cover object-top"
+                      src="/nashid-portrait.png"
+                    />
+                  </button>
+                  {portraitOpen && (
+                    <button
+                      aria-label="Close zoomed photo"
+                      className="absolute top-2 -right-3 z-50 grid h-7 w-7 translate-x-12 translate-y-1 place-items-center rounded-full border border-white/40 bg-neutral-900 text-white shadow-lg transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-neutral-300 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+                      onClick={() => setPortraitOpen(false)}
+                      type="button"
+                    >
+                      <X aria-hidden="true" size={14} />
+                    </button>
+                  )}
                 </div>
                 <div className="min-w-0">
                   <p className="hero-location glass-badge mb-1.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[clamp(0.65rem,1vw,0.75rem)] font-medium">
@@ -563,12 +624,23 @@ export default function Portfolio() {
                 </a>
               </div>
             </div>
-            <div className="-mt-4 flex w-[38%] max-w-xl shrink-0 justify-end sm:w-[42%] lg:-mt-8 lg:w-[45%]">
+            <div className="relative flex w-full max-w-md shrink-0 flex-col items-center justify-center md:-mt-4 md:w-[42%] md:max-w-xl lg:-mt-8 lg:w-[45%]">
+              <p className="horizon-h mb-2 flex w-full flex-col items-start text-left text-[clamp(1.35rem,3.6vw,3rem)] font-extrabold uppercase leading-none tracking-[0.14em] md:mt-12 md:-mb-6 md:translate-y-6">
+                <span className="leading-none">
+                  <span className="text-[1.35em] leading-none">H</span>ORIZON
+                </span>
+                <span className="leading-none">
+                  <span className="text-[1.35em] leading-none">H</span>EADQUARTER
+                </span>
+              </p>
               <img
                 alt="Team collaborating with AI around a laptop"
-                className="h-auto w-full object-contain drop-shadow-2xl"
+                className="relative z-10 h-auto w-full object-contain drop-shadow-2xl"
                 src="/hero-illustration.png"
               />
+              <p className="relative z-10 mt-3 w-full text-center text-[clamp(0.85rem,1.45vw,1.25rem)] font-light italic tracking-[0.04em] text-zinc-600 dark:text-zinc-300">
+                Where ideas take shape and look beyond the horizon...
+              </p>
             </div>
           </div>
         </section>
@@ -881,18 +953,6 @@ export default function Portfolio() {
                       {personalInfo.socialLinks.map((social) => (
                         <SocialLink {...social} compact key={social.label} />
                       ))}
-                      <a
-                        aria-label={`Email ${personalInfo.name}`}
-                        className="glass-control inline-flex items-center justify-center rounded-full p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                        href={`mailto:${personalInfo.email}`}
-                        title={`Email ${personalInfo.name}`}
-                      >
-                        <img
-                          alt="Email"
-                          className="h-[17px] w-[17px] object-contain"
-                          src="/mail.png"
-                        />
-                      </a>
                     </div>
                   </div>
                   <div className="w-full space-y-3">
