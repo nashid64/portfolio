@@ -7,8 +7,6 @@ const geist = Geist({
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
-
-// Update these values to change the browser tab title and search description.
 export const metadata = {
   metadataBase: new URL("https://sofiannashid-horizon-headquarter.pages.dev"),
   title: "Abu Sofian Nashid (Nasid) — Software Engineer",
