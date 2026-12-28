@@ -1,5 +1,12 @@
 import "./globals.css";
+import { Geist } from "next/font/google";
 import Script from "next/script";
+
+const geist = Geist({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
 
 // Update these values to change the browser tab title and search description.
 export const metadata = {
@@ -10,16 +17,37 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={geist.className} suppressHydrationWarning>
       <body>
         <Script id="portfolio-theme" strategy="beforeInteractive">
           {`try {
-            if (localStorage.getItem("portfolio-theme") === "light") {
+            if (localStorage.getItem("portfolio-theme") === "dark") {
+              document.documentElement.dataset.theme = "dark";
+            } else {
               document.documentElement.dataset.theme = "light";
             }
           } catch {}`}
         </Script>
         {children}
+        {/* Static floating WhatsApp contact button */}
+        <a
+          aria-label="Chat on WhatsApp"
+          className="group fixed right-6 bottom-6 z-50 grid h-13 w-13 place-items-center rounded-full bg-white/90 p-2.5 shadow-lg backdrop-blur-md transition-transform duration-200 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-zinc-900/90 print:hidden"
+          href="https://wa.me/8801789664859"
+          rel="noreferrer"
+          target="_blank"
+          title="Message me on WhatsApp"
+        >
+          <span
+            aria-hidden="true"
+            className="whatsapp-ping pointer-events-none absolute inset-0 rounded-full bg-emerald-400/35 group-hover:[animation-play-state:paused]"
+          />
+          <img
+            alt="WhatsApp"
+            className="relative h-full w-full object-contain"
+            src="/whatsapp.png"
+          />
+        </a>
       </body>
     </html>
   );

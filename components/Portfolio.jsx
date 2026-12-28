@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 // Replace public/picture.jpg to update the portrait; this import gives it a content-hashed URL.
 import portraitImage from "../public/picture.jpg";
 import { motion, useReducedMotion } from "framer-motion";
@@ -55,11 +54,51 @@ const projectFilters = [
   { label: "Web & Desktop", value: "web" },
 ];
 
+function GitHubBrandIcon({ size = 16, ...props }) {
+  return (
+    <svg
+      fill="currentColor"
+      height={size}
+      viewBox="0 0 24 24"
+      width={size}
+      {...props}
+    >
+      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+    </svg>
+  );
+}
+
+function LinkedInBrandIcon({ size = 16 }) {
+  return (
+    <img
+      alt="LinkedIn"
+      className="object-contain"
+      height={size}
+      src="/linkedin.png"
+      width={size}
+    />
+  );
+}
+
+function ResearchGateBrandIcon({ size = 16, ...props }) {
+  return (
+    <svg
+      fill="currentColor"
+      height={size}
+      viewBox="0 0 24 24"
+      width={size}
+      {...props}
+    >
+      <path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.121 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.677.565.376 1.255.565 2.073.565.818 0 1.508-.19 2.073-.565.563-.374.97-.934 1.214-1.677.043-.134.08-.28.113-.438a8.3 8.3 0 0 0 .077-.53 9 9 0 0 0 .05-.727c.01-.282.014-.621.014-1.017 0-.395-.004-.734-.014-1.016a9 9 0 0 0-.05-.727 8.365 8.365 0 0 0-.077-.53 3.193 3.193 0 0 0-.113-.437c-.244-.744-.65-1.303-1.214-1.68C21.094.19 20.404 0 19.586 0zm0 1.202c.393 0 .722.104.988.313.266.208.458.504.574.888.046.153.081.337.105.55.023.214.035.468.035.762 0 .295-.012.55-.035.763a2.65 2.65 0 0 1-.105.55c-.116.384-.308.68-.574.888-.266.209-.595.313-.988.313-.393 0-.722-.104-.988-.313-.266-.208-.458-.504-.574-.888a2.65 2.65 0 0 1-.105-.55 7.456 7.456 0 0 1-.035-.763c0-.294.012-.548.035-.762.024-.213.06-.397.105-.55.116-.384.308-.68.574-.888.266-.209.595-.313.988-.313zM8.217 5.836c-1.69 0-3.036.086-4.297.086-1.146 0-2.291 0-3.007-.029v.831l1.088.2c.744.144 1.174.488 1.174 2.264v11.288c0 1.777-.43 2.12-1.174 2.263l-1.088.2v.832c.773-.029 2.12-.086 3.465-.086 1.29 0 2.951.057 3.667.086v-.831l-1.49-.2c-.773-.115-1.174-.487-1.174-2.264v-4.784c.688.057 1.29.057 2.206.057 1.748 3.123 3.41 5.472 4.355 6.56.86 1.032 2.177 1.691 3.839 1.691.487 0 1.003-.086 1.318-.23v-.744c-1.031 0-2.063-.716-2.808-1.518-1.26-1.376-2.95-3.582-4.355-6.074 2.32-.545 4.04-2.722 4.04-4.9 0-3.208-2.492-4.698-5.758-4.698zm-.515 1.29c2.406 0 3.839 1.26 3.839 3.552 0 2.263-1.547 3.782-4.097 3.782-.974 0-1.404-.03-2.063-.086v-7.19c.66-.059 1.547-.059 2.32-.059z" />
+    </svg>
+  );
+}
+
 // These keys must match the social link labels in portfolioData.js.
 const socialIcons = {
-  GitHub: Github,
-  LinkedIn: Linkedin,
-  ResearchGate: BookOpen,
+  GitHub: GitHubBrandIcon,
+  LinkedIn: LinkedInBrandIcon,
+  ResearchGate: ResearchGateBrandIcon,
 };
 
 // Icon order matches the skillGroups array in portfolioData.js.
@@ -87,9 +126,8 @@ function SocialLink({ label, url, compact = false }) {
   return (
     <a
       aria-label={label}
-      className={`glass-control inline-flex items-center gap-2 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
-        compact ? "p-2" : "px-3.5 py-2 text-sm"
-      }`}
+      className={`glass-control inline-flex items-center gap-2 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${compact ? "p-2" : "px-3.5 py-2 text-sm"
+        }`}
       href={url}
       rel="noreferrer"
       target="_blank"
@@ -113,11 +151,17 @@ function SectionHeading({
   return (
     <div className="mb-7 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p className={`mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] ${accentClass || "accent-text-soft"}`}>
+        <p
+          className={`mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] ${accentClass || "accent-text-soft"
+            }`}
+        >
           <span className={`h-px w-6 ${accentLineClass || "accent-line"}`} />
           {eyebrow}
         </p>
-        <h2 className="text-2xl font-semibold leading-tight tracking-[-0.04em] text-zinc-100 sm:text-3xl" id={titleId}>
+        <h2
+          className="text-2xl font-semibold leading-tight tracking-[-0.04em] text-zinc-100 sm:text-3xl"
+          id={titleId}
+        >
           {title}
         </h2>
       </div>
@@ -145,75 +189,69 @@ function ProjectCard({
   return (
     <Reveal delay={(index % 2) * 0.04}>
       <article
-        className={`project-card flex h-full flex-col p-5 ${
-          highlighted ? "project-card-highlighted" : ""
-        } ${hasSkillFilter && !highlighted ? "project-card-muted" : ""}`}
+        className={`project-card flex h-full flex-col p-5 ${highlighted ? "project-card-highlighted" : ""
+          } ${hasSkillFilter && !highlighted ? "project-card-muted" : ""}`}
       >
-        <div className="mb-4 flex items-start justify-between gap-3">
-          <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-zinc-500">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-400">
             <span className="project-category-dot h-1.5 w-1.5 rounded-full" />
             {project.category}
           </span>
-          <div className="flex items-center gap-2">
-            {project.status && (
-              <span className="status-badge rounded-full px-2.5 py-1 font-mono text-[11px]">
-                {project.status}
-              </span>
-            )}
-            {project.featured && (
-              <span className="project-selected rounded-full px-2 py-1 font-mono text-[10px] uppercase tracking-wider">
-                Selected
-              </span>
-            )}
-            <span className="font-mono text-[11px] text-zinc-500">
-              {String(index + 1).padStart(2, "0")}
+          {project.status && (
+            <span className="status-badge rounded-full px-2.5 py-0.5 font-mono text-[10px]">
+              {project.status}
             </span>
-          </div>
+          )}
         </div>
-        <h3 className="mb-2 text-lg font-semibold leading-snug tracking-tight text-zinc-100">
+        <h3 className="mb-2 text-base font-semibold leading-snug tracking-tight text-zinc-100">
           {project.title}
         </h3>
         <p className="line-clamp-3 flex-1 text-sm leading-6 text-zinc-400">
           {project.description}
         </p>
-        <ul aria-label={`${project.title} technologies`} className="mt-4 flex flex-wrap gap-1.5">
-          {project.techStack.map((technology) => (
+        <ul
+          aria-label={`${project.title} technologies`}
+          className="mt-4 flex flex-wrap gap-1.5"
+        >
+          {project.techStack.slice(0, 4).map((technology) => (
             <li
-              className="project-tech-pill rounded-full px-2.5 py-0.5 text-xs text-zinc-300"
+              className="project-tech-pill rounded-full px-2.5 py-0.5 text-[11px] text-zinc-300"
               key={technology}
             >
               {technology}
             </li>
           ))}
+          {project.techStack.length > 4 && (
+            <li className="project-tech-pill rounded-full px-2 py-0.5 font-mono text-[11px] text-zinc-400">
+              +{project.techStack.length - 4}
+            </li>
+          )}
         </ul>
-        {project.statusNote && (
-          <p className="mt-3 border-l-2 accent-border pl-3 text-xs leading-5 text-zinc-400">
-            {project.statusNote}
-          </p>
-        )}
-        <div className="project-card-footer mt-4 flex flex-wrap gap-1.5 border-t pt-3">
-          {project.links.map((link) => (
-            <a
-              className="project-link inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium"
-              href={link.url}
-              key={link.label}
-              rel="noreferrer"
-              target="_blank"
-              title={`${project.title} — ${link.label}`}
-            >
-              {link.label}
-              <ArrowUpRight aria-hidden="true" size={14} />
-            </a>
-          ))}
+        <div className="project-card-footer mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3">
+          <div className="flex flex-wrap gap-1.5">
+            {project.links.map((link) => (
+              <a
+                className="project-link inline-flex min-h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-medium"
+                href={link.url}
+                key={link.label}
+                rel="noreferrer"
+                target="_blank"
+                title={`${project.title} — ${link.label}`}
+              >
+                {link.label}
+                <ArrowUpRight aria-hidden="true" size={13} />
+              </a>
+            ))}
+          </div>
           <button
             aria-haspopup="dialog"
-            className="project-link project-link-secondary inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium"
+            className="project-link inline-flex min-h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-medium"
             onClick={() => onInspect(project)}
             title={`View architecture and highlights for ${project.title}`}
             type="button"
           >
-            Architecture & highlights
-            <ArrowUpRight aria-hidden="true" size={14} />
+            Details
+            <ArrowUpRight aria-hidden="true" size={13} />
           </button>
         </div>
       </article>
@@ -300,9 +338,9 @@ export default function Portfolio() {
   async function copyEmail(setFeedback = setNotice) {
     try {
       await navigator.clipboard.writeText(personalInfo.email);
-      setFeedback("Email copied to clipboard.");
+      setNotice("Email copied to clipboard.");
     } catch {
-      setFeedback("Could not copy automatically. Please use the email link.");
+      setNotice("Could not copy automatically. Please use the email link.");
     }
   }
 
@@ -325,8 +363,7 @@ export default function Portfolio() {
 
   function toggleTheme() {
     const root = document.documentElement;
-    const nextTheme =
-      root.dataset.theme === "dark" ? "light" : "dark";
+    const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.themeTransitioning = "true";
     root.dataset.theme = nextTheme;
 
@@ -404,211 +441,134 @@ export default function Portfolio() {
         Skip to content
       </a>
 
-      {/* Edit the sticky site navigation here; its links are configured above. */}
-      <header className="site-nav nav-surface sticky top-0 z-50 border-b border-zinc-800/70 print:hidden">
+      {/* Right-aligned separate-pill site navigation */}
+      <header className="sticky top-4 z-50 mx-auto max-w-[90rem] px-5 sm:px-8 print:hidden">
         <nav
           aria-label="Main navigation"
-          className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-3 px-5 sm:px-8"
+          className="flex flex-wrap items-center justify-end gap-1.5"
         >
-          <a
-            aria-label={`${personalInfo.name}, home`}
-            className="group flex items-center gap-2.5"
-            href="#home"
-          >
-            <span className="glass-control grid h-8 w-8 place-items-center rounded-lg text-[10px] font-semibold tracking-wide accent-text">
-              {personalInfo.initials}
-            </span>
-            <span className="hidden text-sm font-medium tracking-tight text-zinc-200 sm:block">
-              {personalInfo.name}
-            </span>
-          </a>
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-4 overflow-x-auto pl-2 sm:gap-7">
-            {navigation.map(([label, href]) => (
-              <a
-                className="whitespace-nowrap py-2 text-xs font-medium text-zinc-400 transition hover:text-zinc-100 sm:text-sm"
-                href={href}
-                key={label}
-                title={`Jump to ${label}`}
-              >
-                {label}
-              </a>
-            ))}
-          </div>
+          {navigation.map(([label, href]) => (
+            <a
+              className="liquid-glass-pill shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold tracking-tight text-zinc-100 transition hover:scale-[1.03] hover:text-white sm:px-5 sm:py-2.5 sm:text-[15px]"
+              href={href}
+              key={label}
+              title={`Jump to ${label}`}
+            >
+              {label}
+            </a>
+          ))}
           <button
             aria-label="Toggle light and dark mode"
-            className="glass-control accent-hover grid h-10 w-10 shrink-0 place-items-center rounded-full text-zinc-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="liquid-glass-pill accent-hover grid h-10 w-10 shrink-0 place-items-center rounded-full text-zinc-100 transition hover:scale-[1.05] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:h-11 sm:w-11"
             onClick={toggleTheme}
             title="Toggle light and dark mode"
             type="button"
           >
-            <Sun
-              aria-hidden="true"
-              className="theme-icon-dark"
-              size={17}
-            />
-            <Moon
-              aria-hidden="true"
-              className="theme-icon-light"
-              size={17}
-            />
-          </button>
-          <button
-            aria-haspopup="dialog"
-            aria-label="Open quick-jump menu (Ctrl+K or Command+K)"
-            className="glass-control accent-hover inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-3 text-xs font-medium text-zinc-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-            onClick={() => {
-              setCommandQuery("");
-              setCommandOpen(true);
-            }}
-            title="Quick jump (Ctrl+K / Command+K)"
-            type="button"
-          >
-            <Search aria-hidden="true" size={15} />
-            <span className="hidden sm:inline">Quick jump</span>
-            <kbd className="hidden font-mono text-[10px] sm:inline">Ctrl K</kbd>
+            <Sun aria-hidden="true" className="theme-icon-dark" size={18} />
+            <Moon aria-hidden="true" className="theme-icon-light" size={18} />
           </button>
         </nav>
       </header>
 
       <main id="main">
-        {/* Hero: portrait, introduction, CV access action, and primary action. */}
+        {/* Hero: full-width introduction, CV access action, and primary action. */}
         <section
-          aria-labelledby="hero-title"
-          className="relative flex min-h-[70svh] items-center overflow-hidden px-5 py-8 sm:px-8 sm:py-10 lg:py-12"
+          aria-label="Introduction"
+          className="relative -mt-2 overflow-hidden px-5 pt-0 pb-10 sm:-mt-4 sm:px-8 sm:pb-14 lg:-mt-6 lg:pb-16"
           id="home"
         >
-          <div aria-hidden="true" className="hero-wallpaper">
-            <div className="hero-sky hero-sky-night" />
-            <div className="hero-sky hero-sky-day" />
-            <svg
-              className="hero-celestial-art"
-              fill="none"
-              viewBox="0 0 600 600"
-            >
-              <defs>
-                <radialGradient id="hero-sun-glow">
-                  <stop offset="0" stopColor="#fbbf24" stopOpacity="0.22" />
-                  <stop offset="1" stopColor="#fbbf24" stopOpacity="0" />
-                </radialGradient>
-                <radialGradient id="hero-sun-core" cx="35%" cy="30%">
-                  <stop offset="0" stopColor="#fff7cc" />
-                  <stop offset="1" stopColor="#f59e0b" />
-                </radialGradient>
-                <radialGradient id="hero-moon-glow">
-                  <stop offset="0" stopColor="#93c5fd" stopOpacity="0.24" />
-                  <stop offset="1" stopColor="#2563eb" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-              <g className="hero-celestial-sun">
-                <circle cx="300" cy="300" r="238" fill="url(#hero-sun-glow)" />
-                <path
-                  className="hero-sun-rays"
-                  d="M300 184v-30m0 292v-30m116-116h30m-292 0h30m198-82 21-21m-206 206 21-21m164 0 21 21M219 219l-21-21"
-                />
-                <circle
-                  cx="300"
-                  cy="300"
-                  r="72"
-                  fill="url(#hero-sun-core)"
-                />
-              </g>
-              <g className="hero-celestial-moon">
-                <circle cx="300" cy="300" r="238" fill="url(#hero-moon-glow)" />
-                <path
-                  className="hero-moon-shape"
-                  d="M363 191c-29-24-72-22-99 5-34 34-31 90 7 121 37 31 89 20 111-18-27 22-68 18-91-9-28-33-15-80 21-100 16-9 35-10 51 1Z"
-                />
-                <g className="hero-night-stars">
-                  <path d="M398 310v12m-6-6h12M206 302v9m-4.5-4.5h9M437 179v8m-4-4h8" />
-                </g>
-              </g>
-            </svg>
-          </div>
-          <div
-            className="relative z-10 mx-auto flex w-full max-w-6xl flex-col-reverse items-center gap-6 md:flex-row md:gap-9"
-          >
-            <div className="w-full max-w-[11rem] shrink-0 sm:max-w-[13rem] lg:max-w-[14rem]">
-              <div className="glass-frame relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-zinc-900">
-                {portraitFailed ? (
-                  <div
-                    aria-label={`Portrait unavailable for ${personalInfo.name}`}
-                    className="grid h-full w-full place-items-center text-center"
-                    role="img"
-                  >
-                    <span className="font-mono text-2xl font-semibold tracking-widest accent-text">
-                      {personalInfo.initials}
-                    </span>
-                  </div>
-                ) : (
-                  <Image
-                    alt={`Portrait of ${personalInfo.name}`}
-                    className="object-cover object-[50%_18%] contrast-[1.03] saturate-[0.95]"
-                    fill
-                    onError={() => setPortraitFailed(true)}
-                    priority
-                    sizes="(min-width: 1024px) 224px, (min-width: 640px) 208px, 176px"
-                    src={portraitImage}
+          <div className="relative z-10 mx-auto flex w-full max-w-[90rem] min-w-0 flex-row items-center justify-between gap-4 sm:gap-8 lg:gap-12">
+            <div className="min-w-0 flex-1 text-left">
+              <div className="mb-3 flex items-center gap-3 sm:gap-4">
+                <div className="relative z-30 h-[clamp(3.25rem,6vw,5rem)] w-[clamp(3.25rem,6vw,5rem)] shrink-0 origin-top-left overflow-hidden rounded-full border border-zinc-700/60 shadow-md transition-all duration-300 ease-out hover:translate-x-3 hover:translate-y-3 hover:scale-[1.85] hover:shadow-2xl">
+                  <img
+                    alt={personalInfo.name}
+                    className="h-full w-full object-cover object-top"
+                    src="/nashid-portrait.png"
                   />
-                )}
+                </div>
+                <div className="min-w-0">
+                  <p className="hero-location glass-badge mb-1.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[clamp(0.65rem,1vw,0.75rem)] font-medium">
+                    <MapPin aria-hidden="true" className="accent-text" size={13} />
+                    {personalInfo.location}
+                  </p>
+                  <h1 className="hero-greeting-gradient text-[clamp(1.25rem,2.6vw,2.25rem)] font-bold tracking-tight">
+                    Hello, I&apos;m Nashid
+                  </h1>
+                </div>
               </div>
-              <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500 sm:text-[11px]">
-                Dhaka, Bangladesh <span aria-hidden="true">·</span> AIUB CSE
-              </p>
-            </div>
-            <div className="w-full max-w-2xl text-center md:text-left">
-              <p className="hero-location glass-badge mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium sm:mb-2">
-                <MapPin aria-hidden="true" className="accent-text" size={14} />
-                {personalInfo.location}
-              </p>
-              <p className="hero-tagline mb-2 text-xs font-medium tracking-wide accent-text sm:text-sm">
+              <p className="hero-tagline mb-2 text-[clamp(0.75rem,1.2vw,0.9rem)] font-medium tracking-wide accent-text">
                 {personalInfo.tagline}
               </p>
-              <h1
-                className="name-display max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-6xl"
-                id="hero-title"
-              >
-                {personalInfo.name.split(" ").slice(0, 2).join(" ")}
-                <br />
-                <span>
-                  {personalInfo.name.split(" ").slice(2).join(" ")}
-                </span>
-              </h1>
-              <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-zinc-400 md:mx-0 sm:text-base">
+              <p className="hero-description mt-3 whitespace-pre-line">
                 {personalInfo.bio}
               </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-2 md:justify-start">
+              <div className="mt-5 flex flex-wrap items-center gap-3">
                 <button
                   aria-haspopup="dialog"
-                  className="glass-primary inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="download-cv-btn box-border inline-flex h-12 w-full items-center justify-center rounded-full py-0 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-[220px]"
                   onClick={openCvDialog}
-                  title="Open CV sharing options"
+                  title="Download CV"
                   type="button"
                 >
-                  <Printer aria-hidden="true" size={17} />
-                  View / print CV
+                  <img
+                    alt=""
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 object-contain"
+                    src="/pdf.png"
+                  />
+                  <span>DOWNLOAD CV</span>
+                  <span
+                    aria-hidden="true"
+                    className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#005B00] text-white"
+                  >
+                    <svg
+                      fill="none"
+                      height="14"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2.75"
+                      viewBox="0 0 24 24"
+                      width="14"
+                    >
+                      <path d="M12 5v14" />
+                      <path d="m19 12-7 7-7-7" />
+                    </svg>
+                  </span>
                 </button>
                 <a
-                  className="glass-control inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="glass-control box-border inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-5 py-0 text-sm font-medium whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-[220px]"
                   href="#work"
                 >
                   Explore my work
                   <ArrowDown aria-hidden="true" size={15} />
                 </a>
               </div>
-              <div className="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
+              <div className="mt-4 flex flex-wrap gap-2">
                 {personalInfo.socialLinks.map((social) => (
-                  <SocialLink {...social} key={social.label} />
+                  <SocialLink {...social} compact key={social.label} />
                 ))}
                 <a
                   aria-label={`Email ${personalInfo.name}`}
-                  className="glass-control inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs text-zinc-300"
+                  className="glass-control inline-flex items-center justify-center rounded-full p-2 text-zinc-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                   href={`mailto:${personalInfo.email}`}
                   title={`Email ${personalInfo.name}`}
                 >
-                  <Mail aria-hidden="true" size={16} />
-                  Email
+                  <img
+                    alt="Email"
+                    className="h-[17px] w-[17px] object-contain"
+                    src="/mail.png"
+                  />
                 </a>
               </div>
+            </div>
+            <div className="-mt-4 flex w-[38%] max-w-xl shrink-0 justify-end sm:w-[42%] lg:-mt-8 lg:w-[45%]">
+              <img
+                alt="Team collaborating with AI around a laptop"
+                className="h-auto w-full object-contain drop-shadow-2xl"
+                src="/hero-illustration.png"
+              />
             </div>
           </div>
         </section>
@@ -616,7 +576,7 @@ export default function Portfolio() {
         {/* Project cards are generated from the projects array in portfolioData.js. */}
         <section
           aria-labelledby="work-heading"
-          className="section-anchor mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16"
+          className="section-anchor mx-auto max-w-[90rem] px-5 py-12 sm:px-8 sm:py-16"
           id="work"
         >
           <Reveal>
@@ -652,10 +612,11 @@ export default function Portfolio() {
             ))}
           </div>
           <p aria-live="polite" className="mb-3 font-mono text-xs text-zinc-500">
-            {visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}
+            {visibleProjects.length}{" "}
+            {visibleProjects.length === 1 ? "project" : "projects"}
             {activeSkill ? ` · Highlighted skill: ${activeSkill}` : ""}
           </p>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6">
             {visibleProjects.map((project) => (
               <ProjectCard
                 highlighted={Boolean(
@@ -671,13 +632,13 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* Skill cards are generated from skillGroups in portfolioData.js. */}
+        {/* Skill groups are rendered as compact rows instead of large cards. */}
         <section
           aria-labelledby="expertise-heading"
-          className="glass-band section-anchor border-y"
+          className="section-anchor"
           id="expertise"
         >
-          <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+          <div className="mx-auto max-w-[90rem] px-5 py-12 sm:px-8 sm:py-16">
             <Reveal>
               <SectionHeading
                 description="Languages, frameworks, hardware, and systems used in projects and coursework."
@@ -687,30 +648,29 @@ export default function Portfolio() {
                 titleId="expertise-heading"
               />
             </Reveal>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="divide-y divide-zinc-800/80 border-y border-zinc-800/80">
               {skillGroups.map((group, index) => {
                 const Icon = skillIcons[index];
                 return (
-                  <Reveal delay={(index % 3) * 0.06} key={group.title}>
-                    <article className="editorial-panel h-full p-4 sm:p-5">
-                      <div className="mb-4 flex items-center gap-3">
-                        <span className="glass-badge grid h-9 w-9 place-items-center rounded-xl">
-                          <Icon aria-hidden="true" size={17} />
+                  <Reveal delay={index * 0.03} key={group.title}>
+                    <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-6">
+                      <div className="flex shrink-0 items-center gap-2.5 sm:w-56">
+                        <span className="glass-badge grid h-8 w-8 shrink-0 place-items-center rounded-lg">
+                          <Icon aria-hidden="true" size={15} />
                         </span>
                         <h3 className="text-sm font-semibold text-zinc-100">
                           {group.title}
                         </h3>
                       </div>
-                      <ul className="flex flex-wrap gap-2">
+                      <ul className="flex flex-1 flex-wrap gap-2">
                         {group.skills.map((skill) => (
                           <li key={skill}>
                             <button
                               aria-pressed={activeSkill === skill}
-                              className={`skill-chip min-h-9 rounded-full px-3 py-1 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                                activeSkill === skill
-                                  ? "skill-chip-active"
-                                  : "glass-control accent-hover"
-                              }`}
+                              className={`skill-chip min-h-8 rounded-full px-3 py-1 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${activeSkill === skill
+                                ? "skill-chip-active"
+                                : "glass-control accent-hover"
+                                }`}
                               onClick={() => selectSkill(skill)}
                               title={`Highlight projects using ${skill}`}
                               type="button"
@@ -720,7 +680,7 @@ export default function Portfolio() {
                           </li>
                         ))}
                       </ul>
-                    </article>
+                    </div>
                   </Reveal>
                 );
               })}
@@ -731,9 +691,13 @@ export default function Portfolio() {
                 className="mt-6 flex flex-col gap-3 border-l-2 accent-border pl-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <p className="text-sm leading-6 text-zinc-400">
-                  <strong className="font-semibold text-zinc-100">{activeSkill}:</strong>{" "}
+                  <strong className="font-semibold text-zinc-100">
+                    {activeSkill}:
+                  </strong>{" "}
                   {relatedProjects.length
-                    ? `used in ${relatedProjects.map((project) => project.title).join(", ")}.`
+                    ? `used in ${relatedProjects
+                      .map((project) => project.title)
+                      .join(", ")}.`
                     : "no listed project currently uses this skill."}
                 </p>
                 {relatedProjects.length > 0 && (
@@ -752,168 +716,230 @@ export default function Portfolio() {
         </section>
 
         {/* Publication details come from the research object in portfolioData.js. */}
-        <section
-          aria-labelledby="research-section-heading"
-          className="section-anchor mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16"
-          id="research"
-        >
-          <Reveal>
-            <SectionHeading
-              eyebrow="Research"
-              number="03 / 05"
-              title="Published work"
-              titleId="research-section-heading"
-            />
-          </Reveal>
-          <Reveal>
-            <article className="editorial-panel p-5 sm:p-6">
-              <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                <div className="max-w-3xl">
-                  <span className="glass-badge mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs">
-                    <BookOpen aria-hidden="true" className="accent-text" size={14} />
-                    {research.venue}
-                  </span>
-                  <h3
-                    className="text-lg font-semibold leading-snug tracking-tight text-zinc-100 sm:text-xl"
-                    id="research-heading"
-                  >
-                    {research.title}
-                  </h3>
-                  <p className="mt-3 text-xs text-zinc-500">{research.date}</p>
-                </div>
-                <a
-                  className="glass-control accent-hover inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                  href={research.url}
-                  rel="noreferrer"
-                  target="_blank"
-                  title="Open the published paper on ResearchGate"
-                >
-                  Read paper
-                  <ArrowUpRight aria-hidden="true" size={16} />
-                </a>
-              </div>
-            </article>
-          </Reveal>
-        </section>
-
-        {/* Education and certification details come from portfolioData.js. */}
-        <section
-          aria-labelledby="about-heading"
-          className="glass-band section-anchor border-y"
-          id="about"
-        >
-          <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+        {/* Combined Background & Academics + Contact section */}
+        <div className="mx-auto grid max-w-[90rem] grid-cols-1 items-start gap-10 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-12 md:gap-12">
+          <section
+            aria-labelledby="about-heading"
+            className="section-anchor md:col-span-7"
+            id="about"
+          >
+            <div className="max-w-3xl">
             <Reveal>
               <SectionHeading
                 eyebrow="Background"
-                number="04 / 05"
-                title="Education and certification"
+                number="03 / 05"
+                title="Background & Academics"
                 titleId="about-heading"
               />
             </Reveal>
-            <div className="grid gap-4 md:grid-cols-2">
-              <Reveal>
-                <article className="editorial-panel h-full p-5">
-                  <span className="glass-badge mb-4 grid h-9 w-9 place-items-center rounded-xl">
-                    <GraduationCap aria-hidden="true" size={19} />
-                  </span>
-                  <p className="mb-2 text-xs font-medium uppercase tracking-[0.17em] text-zinc-500">
+            <div className="flex flex-col gap-8">
+            <Reveal>
+              <article className="py-2">
+                <div className="mb-2.5 flex items-center gap-2">
+                  <GraduationCap
+                    aria-hidden="true"
+                    className="accent-text"
+                    size={15}
+                  />
+                  <p className="text-xs font-medium uppercase tracking-[0.17em] text-zinc-400">
                     Education
                   </p>
-                  <h3 className="text-base font-semibold leading-snug text-zinc-100">
-                    {education.degree}
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+                </div>
+                <h3 className="text-base font-semibold leading-snug text-zinc-100 sm:text-lg">
+                  {education.degree}
+                </h3>
+                <div className="mt-2.5 flex items-center gap-3">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white/90 p-1.5 shadow-sm sm:h-11 sm:w-11">
+                    <img
+                      alt="AIUB logo"
+                      className="h-full w-full object-contain"
+                      src="/AIUB.png"
+                    />
+                  </span>
+                  <p className="text-sm font-medium text-zinc-200 sm:text-base">
                     {education.institution}
                   </p>
-                </article>
-              </Reveal>
-              <Reveal delay={0.08}>
-                <article className="editorial-panel h-full p-5">
-                  <span className="glass-badge mb-4 grid h-9 w-9 place-items-center rounded-xl">
-                    <Award aria-hidden="true" size={19} />
-                  </span>
-                  <p className="mb-2 text-xs font-medium uppercase tracking-[0.17em] text-zinc-500">
-                    Certification
+                </div>
+              </article>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <article className="py-2">
+                <div className="mb-2.5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <Award
+                      aria-hidden="true"
+                      className="accent-text"
+                      size={15}
+                    />
+                    <p className="text-xs font-medium uppercase tracking-[0.17em] text-zinc-400">
+                      Certification
+                    </p>
+                  </div>
+                  <p className="shrink-0 font-mono text-xs text-zinc-500 sm:text-sm">
+                    {certification.date}
                   </p>
-                  <h3 className="text-base font-semibold leading-snug text-zinc-100">
-                    {certification.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+                </div>
+                <h3 className="text-base font-semibold leading-snug text-zinc-100 sm:text-lg">
+                  {certification.title}
+                </h3>
+                <div className="mt-2.5 flex items-center gap-3">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white/90 p-1.5 shadow-sm sm:h-11 sm:w-11">
+                    <img
+                      alt="Cisco logo"
+                      className="h-full w-full object-contain"
+                      src="/Cisco.png"
+                    />
+                  </span>
+                  <p className="text-sm font-medium text-zinc-200 sm:text-base">
                     {certification.issuer}
                   </p>
-                  <p className="mt-2 text-xs text-zinc-500">{certification.date}</p>
-                </article>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
-        {/* Update contact copy and links here; profile details come from portfolioData.js. */}
-        <section
-          aria-labelledby="contact-heading"
-          className="section-anchor mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16"
-          id="contact"
-        >
-          <Reveal>
-            <div className="relative border-t border-zinc-700 py-6 sm:py-8">
-              <div className="relative grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-                <div>
-                  <p className="mb-3 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] accent-text-soft">
-                    <span className="h-px w-6 accent-line" />
-                    Contact
-                  </p>
-                  <h2
-                    className="max-w-2xl text-2xl font-semibold leading-tight tracking-[-0.04em] text-zinc-100 sm:text-4xl"
-                    id="contact-heading"
-                  >
-                    Software, systems, and engineering.
-                  </h2>
-                  <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-400">
-                    Open to conversations about software, hardware, and engineering opportunities.
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {personalInfo.socialLinks.map((social) => (
-                      <SocialLink {...social} compact key={social.label} />
-                    ))}
-                  </div>
                 </div>
-                <div className="w-full space-y-3 lg:w-[320px]">
+              </article>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <article className="group py-2">
+                <div className="mb-2.5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <BookOpen
+                      aria-hidden="true"
+                      className="accent-text"
+                      size={15}
+                    />
+                    <p className="text-xs font-medium uppercase tracking-[0.17em] text-zinc-400">
+                      Published work
+                    </p>
+                  </div>
+                  <p className="shrink-0 font-mono text-xs text-zinc-500 sm:text-sm">
+                    {research.date}
+                  </p>
+                </div>
+                <h3
+                  className="text-base font-semibold leading-snug text-zinc-100 sm:text-lg"
+                  id="research-heading"
+                >
+                  {research.title}
+                </h3>
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white/90 p-1.5 shadow-sm sm:h-11 sm:w-11">
+                      <img
+                        alt="IEOM logo"
+                        className="h-full w-full object-contain"
+                        src="/IEOM.png"
+                      />
+                    </span>
+                    <p className="text-sm font-medium text-zinc-200 sm:text-base">
+                      {research.venue}
+                    </p>
+                  </div>
                   <a
-                    className="glass-control flex h-11 w-full min-w-0 items-center gap-3 rounded-2xl px-4 text-sm text-zinc-200"
-                    href={`mailto:${personalInfo.email}`}
-                    title={`Email ${personalInfo.name}`}
+                    className="accent-text inline-flex shrink-0 items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                    href={research.url}
+                    rel="noreferrer"
+                    target="_blank"
+                    title="Open the published paper on ResearchGate"
                   >
-                    <Mail aria-hidden="true" className="shrink-0 accent-text" size={17} />
-                    <span className="min-w-0 truncate" title={personalInfo.email}>
-                      {personalInfo.email}
-                    </span>
+                    Read paper
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      size={16}
+                    />
                   </a>
-                  <button
-                    aria-label="Copy email address"
-                    className="glass-primary flex h-11 w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                    onClick={copyEmail}
-                    title="Copy email address to clipboard"
-                    type="button"
-                  >
-                    {notice === "Email copied to clipboard." ? (
-                      <Check aria-hidden="true" size={16} />
-                    ) : (
-                      <Copy aria-hidden="true" size={16} />
-                    )}
-                    {notice === "Email copied to clipboard." ? "Email copied" : "Copy email"}
-                  </button>
-                  <div className="flex flex-wrap gap-x-5 gap-y-2 px-1 pt-2 text-xs text-zinc-500">
-                    <span className="inline-flex items-center gap-2">
-                      <MapPin aria-hidden="true" size={14} />
-                      {personalInfo.location}
-                    </span>
+                </div>
+              </article>
+            </Reveal>
+          </div>
+          </div>
+          </section>
+
+          {/* Update contact copy and links here; profile details come from portfolioData.js. */}
+          <section
+            aria-labelledby="contact-heading"
+            className="section-anchor md:col-span-5"
+            id="contact"
+          >
+            <Reveal>
+              <div className="relative border-t border-zinc-700 py-6 md:border-t-0 md:py-0">
+                <div className="relative space-y-6">
+                  <div className="min-w-0">
+                    <p className="mb-3 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] accent-text-soft">
+                      <span className="h-px w-6 accent-line" />
+                      Contact
+                    </p>
+                    <h2
+                      className="max-w-2xl text-2xl font-semibold leading-tight tracking-[-0.04em] text-zinc-100 sm:text-3xl"
+                      id="contact-heading"
+                    >
+                      Software, systems, and engineering.
+                    </h2>
+                    <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-400">
+                      Open to conversations about software, hardware, and
+                      engineering opportunities.
+                    </p>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {personalInfo.socialLinks.map((social) => (
+                        <SocialLink {...social} compact key={social.label} />
+                      ))}
+                      <a
+                        aria-label={`Email ${personalInfo.name}`}
+                        className="glass-control inline-flex items-center justify-center rounded-full p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                        href={`mailto:${personalInfo.email}`}
+                        title={`Email ${personalInfo.name}`}
+                      >
+                        <img
+                          alt="Email"
+                          className="h-[17px] w-[17px] object-contain"
+                          src="/mail.png"
+                        />
+                      </a>
+                    </div>
+                  </div>
+                  <div className="w-full space-y-3">
+                    <div className="glass-badge inline-flex w-fit items-center gap-3 rounded-full px-4 py-2.5 text-sm">
+                      <a
+                        className="inline-flex items-center gap-2.5 text-black transition-opacity hover:opacity-75 dark:text-white"
+                        href={`mailto:${personalInfo.email}`}
+                        title={`Email ${personalInfo.name}`}
+                      >
+                        <img
+                          alt="Email"
+                          className="h-[17px] w-[17px] shrink-0 object-contain"
+                          src="/mail.png"
+                        />
+                        <span>{personalInfo.email}</span>
+                      </a>
+                      <button
+                        aria-label="Copy email address"
+                        className="ml-1 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-neutral-500 transition-colors hover:text-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-neutral-400 dark:hover:text-neutral-100"
+                        onClick={copyEmail}
+                        title="Copy email address to clipboard"
+                        type="button"
+                      >
+                        {notice === "Email copied to clipboard." ? (
+                          <>
+                            <Check aria-hidden="true" className="text-emerald-500" size={15} />
+                            <span className="text-xs font-medium text-emerald-500">
+                              Copied!
+                            </span>
+                          </>
+                        ) : (
+                          <Copy aria-hidden="true" size={15} />
+                        )}
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-x-5 gap-y-2 px-1 pt-2 text-xs text-zinc-500">
+                      <span className="inline-flex items-center gap-2">
+                        <MapPin aria-hidden="true" size={14} />
+                        {personalInfo.location}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </Reveal>
-        </section>
+            </Reveal>
+          </section>
+        </div>
       </main>
 
       {cvDialogOpen && (
@@ -996,7 +1022,9 @@ export default function Portfolio() {
               <a
                 aria-label="Request a copy of my CV by email"
                 className="glass-primary inline-flex min-h-9 items-center gap-2 rounded-full px-4 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                href={`mailto:${personalInfo.email}?subject=${encodeURIComponent("Requesting a copy of your CV")}`}
+                href={`mailto:${personalInfo.email}?subject=${encodeURIComponent(
+                  "Requesting a copy of your CV",
+                )}`}
                 title="Request a copy of my CV by email"
               >
                 Request CV via email
@@ -1060,7 +1088,10 @@ export default function Portfolio() {
                 <X aria-hidden="true" size={18} />
               </button>
             </div>
-            <p className="max-w-3xl text-sm leading-7 text-zinc-400" id="project-dialog-description">
+            <p
+              className="max-w-3xl text-sm leading-7 text-zinc-400"
+              id="project-dialog-description"
+            >
               {selectedProject.description}
             </p>
             <h3 className="mb-3 mt-5 font-mono text-xs uppercase tracking-wider text-zinc-500">
@@ -1068,8 +1099,14 @@ export default function Portfolio() {
             </h3>
             <ul className="space-y-3">
               {selectedProject.highlights.map((highlight) => (
-                <li className="flex gap-3 text-sm leading-6 text-zinc-400" key={highlight}>
-                  <span aria-hidden="true" className="accent-fill mt-2 h-1.5 w-1.5 shrink-0 rounded-full" />
+                <li
+                  className="flex gap-3 text-sm leading-6 text-zinc-400"
+                  key={highlight}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="accent-fill mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                  />
                   {highlight}
                 </li>
               ))}
@@ -1124,7 +1161,11 @@ export default function Portfolio() {
             </button>
           </div>
           <label className="mb-4 flex items-center gap-3 border border-zinc-700 px-3">
-            <Search aria-hidden="true" className="shrink-0 text-zinc-500" size={17} />
+            <Search
+              aria-hidden="true"
+              className="shrink-0 text-zinc-500"
+              size={17}
+            />
             <input
               aria-label="Search quick-jump commands"
               autoComplete="off"
@@ -1141,9 +1182,14 @@ export default function Portfolio() {
               type="search"
               value={commandQuery}
             />
-            <kbd className="hidden font-mono text-[10px] text-zinc-500 sm:inline">ESC</kbd>
+            <kbd className="hidden font-mono text-[10px] text-zinc-500 sm:inline">
+              ESC
+            </kbd>
           </label>
-          <ul aria-label="Quick-jump results" className="max-h-[55vh] space-y-1 overflow-y-auto">
+          <ul
+            aria-label="Quick-jump results"
+            className="max-h-[55vh] space-y-1 overflow-y-auto"
+          >
             {filteredCommands.map((command) => (
               <li key={command.id}>
                 <button
@@ -1153,12 +1199,16 @@ export default function Portfolio() {
                   type="button"
                 >
                   <span className="text-sm font-medium">{command.label}</span>
-                  <span className="text-right text-xs text-zinc-500">{command.description}</span>
+                  <span className="text-right text-xs text-zinc-500">
+                    {command.description}
+                  </span>
                 </button>
               </li>
             ))}
             {filteredCommands.length === 0 && (
-              <li className="px-3 py-5 text-sm text-zinc-500">No matching commands.</li>
+              <li className="px-3 py-5 text-sm text-zinc-500">
+                No matching commands.
+              </li>
             )}
           </ul>
         </div>
@@ -1166,16 +1216,19 @@ export default function Portfolio() {
 
       {/* Footer name and year are generated from the current date and profile data. */}
       <footer className="border-t border-zinc-800/70">
-        <div className="mx-auto max-w-6xl px-5 py-6 text-xs text-zinc-400 sm:px-8">
-          <p>© {new Date().getFullYear()} {personalInfo.name} · Built with care.</p>
+        <div className="mx-auto flex max-w-[90rem] items-center justify-between px-5 pt-6 pb-20 text-xs text-zinc-400 sm:px-8 sm:pb-10">
+          <p>
+            © {new Date().getFullYear()} {personalInfo.name} · Built with care.
+          </p>
         </div>
       </footer>
 
       <div
         aria-live="polite"
-        className={`glass-control no-print fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-full px-4 py-3 text-sm text-zinc-100 ${
-          notice ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
-        }`}
+        className={`glass-control no-print fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-full px-4 py-3 text-sm text-zinc-100 ${notice
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none translate-y-3 opacity-0"
+          }`}
         role="status"
       >
         {notice}

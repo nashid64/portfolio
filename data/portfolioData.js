@@ -3,7 +3,7 @@ export const personalInfo = {
   name: "Abu Sofian Nashid",
   initials: "ASN",
   tagline: "Software Engineer | Full-Stack, Mobile, AI Tooling & IoT",
-  bio: "Final-year B.Sc. in CSE student at AIUB with hands-on experience in full-stack web development, native Android apps, AI-assisted developer tools, and IoT hardware systems. Skilled in system troubleshooting, network setup, multi-OS environments (Windows, Linux, macOS), and Python scripting.",
+  bio: "I'm a final-year B.Sc. Computer Science & Engineering student at AIUB, majoring in Software Engineering, interested in building reliable software and understanding the systems behind it.\n\nMy projects span full-stack development, native Android, developer tooling, and IoT. I enjoy solving complex technical problems, making thoughtful engineering decisions, and building practical solutions that go beyond simply getting things to work.",
   location: "Dhaka, Bangladesh",
   email: "abusofiannashid64@gmail.com",
   socialLinks: [
@@ -30,17 +30,36 @@ export const projects = [
     group: "tooling",
     featured: "primary",
     description:
-      "VS Code extension that detects race conditions, deadlocks, and thread-safety bugs in Java code and flags them inline. Powered by a FastAPI backend with four detection modes: rule-based, LLM, fine-tuned CodeBERT classifier, and a hybrid of model + LLM. Evaluated on 2,000 synthetic and 38 Juliet samples.",
-    techStack: ["TypeScript", "Python", "FastAPI", "LLM", "CodeBERT"],
+      "VS Code extension that detects race conditions, deadlocks, and thread-safety bugs in Java code and flags them inline. Powered by a FastAPI backend with switchable detection modes: fine-tuned CodeBERT classifier, LLM (Gemini), and a hybrid mode with automatic fallback. Evaluated on 2,000 synthetic Java samples and 38 NIST Juliet files.",
+    techStack: ["TypeScript", "Python", "FastAPI", "LLM (Gemini)", "CodeBERT", "REST API"],
     highlights: [
       "VS Code extension backed by a FastAPI service.",
-      "Supports rule-based, LLM, CodeBERT, and hybrid detection modes.",
-      "Evaluated on 2,000 synthetic samples and 38 Juliet samples.",
+      "Supports CodeBERT, Gemini LLM, and hybrid detection with automatic fallback.",
+      "Evaluated on 2,000 synthetic samples and 38 NIST Juliet files (84.2% accuracy, 0.833 F1, 100% recall in LLM mode).",
     ],
     links: [
       {
         label: "GitHub",
         url: "https://github.com/nashid64/concurrency-checker",
+      },
+    ],
+  },
+  {
+    title: "Factory Floor Traffic & Bay Interlock System",
+    category: "Systems · Full-stack",
+    group: "web",
+    description:
+      "Safety-critical simulation of a four-way factory-floor junction with a framework-independent Python domain engine, weighted queue scoring, oldest-first emergency preemption, and 8 FastAPI REST endpoints with audit logging.",
+    techStack: ["Python", "FastAPI", "React", "SQLite", "pytest", "REST API"],
+    highlights: [
+      "Enforces signal safety invariants (no Green-to-Green transitions, 5s Yellow + 2s All-Red, 6s minimum Green) and simulated PLC fail-safe recovery.",
+      "Uses per-junction asyncio locks and atomic SQLite event-ID claims for duplicate-safe concurrent updates.",
+      "Includes a React/Vite operator dashboard with live polling and pytest coverage for delayed-ACK recovery.",
+    ],
+    links: [
+      {
+        label: "GitHub",
+        url: "https://github.com/nashid64/factory-floor-traffic-bay-interlock-system",
       },
     ],
   },
@@ -103,23 +122,6 @@ export const projects = [
     ],
   },
   {
-    title: "NextGen Bank (Full-Stack Web App)",
-    category: "Full-stack web app",
-    group: "web",
-    status: "In Progress",
-    statusNote:
-      "Repository and demo link coming soon. This project is actively under development.",
-    description:
-      "Secure bank management web application built using PHP and MVC architecture, utilizing AJAX for real-time responsiveness and robust user authentication.",
-    techStack: ["PHP", "XAMPP", "MVC", "AJAX", "MySQL"],
-    highlights: [
-      "PHP application organized with MVC architecture.",
-      "Uses AJAX for real-time responsiveness.",
-      "Includes user authentication.",
-    ],
-    links: [],
-  },
-  {
     title: "PhotoHub (Java Swing)",
     category: "Java Swing",
     group: "web",
@@ -171,14 +173,16 @@ export const skillGroups = [
       "Entity Framework Core",
       "Android SDK",
       "Next.js",
+      "React",
       "FastAPI",
       "Firebase",
+      "pytest",
       "XAMPP",
     ],
   },
   {
     title: "Databases",
-    skills: ["MS SQL Server", "MySQL"],
+    skills: ["MS SQL Server", "MySQL", "SQLite"],
   },
   {
     title: "Networking",
@@ -186,7 +190,7 @@ export const skillGroups = [
   },
   {
     title: "Cloud & AI",
-    skills: ["Microsoft Azure", "LLM APIs"],
+    skills: ["Microsoft Azure", "LLM APIs (Gemini)", "CodeBERT"],
   },
   {
     title: "Embedded & IoT",
@@ -195,12 +199,14 @@ export const skillGroups = [
   {
     title: "Architecture & engineering",
     skills: [
-      "3-Tier",
+      "REST API",
+      "3-Tier Architecture",
       "MVC",
       "OOP",
       "SDLC",
       "Requirement Engineering",
       "AJAX",
+      "Git/GitHub",
       "Auth Systems",
     ],
   },
