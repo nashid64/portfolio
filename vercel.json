@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://sofiannashid-horizon-headquarter.pages.dev/:path*",
+      "permanent": true
+    }
+  ]
+}
