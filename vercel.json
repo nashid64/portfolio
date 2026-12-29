@@ -2,7 +2,7 @@
   "redirects": [
     {
       "source": "/:path*",
-      "destination": "https://sofiannashid-horizon-headquarter.pages.dev/:path*",
+      "destination": "https://sofiannashid-horizon-headquarter.pages.dev",
       "permanent": true
     }
   ]
