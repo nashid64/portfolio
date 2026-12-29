@@ -59,6 +59,25 @@ export default function RootLayout({ children }) {
             }
           } catch {}`}
         </Script>
+
+
+
+        
+///////////////////
+      <body>
+        <Script id="portfolio-theme" strategy="beforeInteractive">
+          {`try { if (localStorage.getItem("portfolio-theme") === "dark") { document.documentElement.dataset.theme = "dark"; } else { document.documentElement.dataset.theme = "light"; } } catch {}`}
+        </Script>
+        <Script id="horizon-redirect" strategy="beforeInteractive">
+          {`try { if (window.location.hostname.endsWith(".vercel.app")) { window.location.replace("https://sofiannashid-horizon-headquarter.pages.dev" + window.location.pathname + window.location.search); } } catch {}`}
+        </Script>
+
+
+/////////////////////
+
+
+        
+        
         {children}
         {/* Static floating WhatsApp contact button */}
         <a
