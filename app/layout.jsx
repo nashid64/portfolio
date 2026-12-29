@@ -63,7 +63,7 @@ export default function RootLayout({ children }) {
 
 
         
-///////////////////
+
       <body>
         <Script id="portfolio-theme" strategy="beforeInteractive">
           {`try { if (localStorage.getItem("portfolio-theme") === "dark") { document.documentElement.dataset.theme = "dark"; } else { document.documentElement.dataset.theme = "light"; } } catch {}`}
@@ -73,7 +73,7 @@ export default function RootLayout({ children }) {
         </Script>
 
 
-/////////////////////
+
 
 
         
