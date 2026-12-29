@@ -1,4 +1,4 @@
-// Edit profile text, contact information, and social links here.
+// Edit profile
 export const personalInfo = {
   name: "Abu Sofian Nashid",
   initials: "ASN",
@@ -22,7 +22,7 @@ export const personalInfo = {
   ],
 };
 
-// Add or edit projects here; each project becomes a card in the Work section.
+// Add or edit projects 
 export const projects = [
   {
     title: "Concurrency Checker",
@@ -150,7 +150,7 @@ export const projects = [
   },
 ];
 
-// Featured publication shown in the Research section.
+// Featured publication 
 export const research = {
   title:
     "Assessing the Practicality of Increased Power Output in Fuel Engines for Auxiliary Energy Production",
@@ -221,13 +221,13 @@ export const skillGroups = [
   },
 ];
 
-// Education details shown in the About section.
+// Education details 
 export const education = {
   degree: "B.Sc. in Computer Science and Engineering (CSE)",
   institution: "American International University-Bangladesh (AIUB)",
 };
 
-// Certification details shown in the About section.
+// Certification details 
 export const certification = {
   title: "IT Essentials: PC Hardware & Software",
   issuer: "Cisco Networking Academy (Certified)",
